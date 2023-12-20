@@ -1,7 +1,6 @@
 #bad code, make better later
 
 import pygame
-import time
 
 
 class Reader():
@@ -55,7 +54,6 @@ class Reader():
 
 class Displayer():
     def __init__(self) -> None:
-        self.tileOffset = 0
         self.tileSize = 100
         self.clock = pygame.time.Clock()
         self.w = 16 * self.tileSize
@@ -98,7 +96,7 @@ class Tile():
 
         try:
             self.error = 1
-            self.color = int(reader.getMatrix()[(self.position[1]//100)][(self.position[0]//100 + displayer.tileOffset)%len(reader.getMatrix()[0])],16)%255 
+            self.color = int(reader.getMatrix()[(self.position[1]//100)][(self.position[0]//100)%len(reader.getMatrix()[0])],16)%255 
         except:
             self.error = 0
             self.color = 255
@@ -106,9 +104,6 @@ class Tile():
 
     def drawSelf(self):
         pygame.draw.rect(displayer.screen, (self.color,self.color*self.error,self.color*self.error), (self.position[0],self.position[1],self.size,self.size))
-        if self.color != self.prevColor:
-            displayer.setOffset(self.position[0]//100)
-        self.prevColor = self.color
             
 
         
