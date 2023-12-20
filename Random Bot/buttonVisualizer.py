@@ -13,7 +13,7 @@ class InputStates():
         self.inputs = []
 
     def readNewInputs(self):
-        self.__inputs = open("Random Bot/inputs", "r")
+        self.__inputs = open("C:\Users\ohamm\Desktop\NEA\inputs", "r")
         self.inputs = self.__inputs.read().split("\n")
         self.__inputs.close()
 
