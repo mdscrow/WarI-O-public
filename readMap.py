@@ -20,7 +20,7 @@ class Reader():
         self.createMatrix()
 
     def getValuesToRead(self):
-        f = open("mapdata.scrow","r")
+        f = open("C:\Users\ohamm\Desktop\NEA\mapdata.scrow","r")
         temp = f.read()
         f.close
         templist = [temp[i:i+16] for i in range(0, len(temp), 16)]
