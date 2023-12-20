@@ -55,6 +55,7 @@ class Reader():
 
 class Displayer():
     def __init__(self) -> None:
+        self.tileOffset = 0
         self.tileSize = 100
         self.clock = pygame.time.Clock()
         self.w = 16 * self.tileSize
@@ -78,6 +79,9 @@ class Displayer():
                 tile.drawSelf()
             pygame.display.flip()
             self.clock.tick(60)
+    
+    def setOffset(self,val):
+        self.getOffset = val
             
 
 class Tile():
@@ -86,21 +90,26 @@ class Tile():
         self.position = pos
         self.value = val
         self.color = int(val,16)
+        self.prevColor = self.color
         self.size = size
         self.drawSelf()
 
     def updateColors(self):
+
         try:
-            self.color = int(reader.getMatrix()[self.position[1]//100][self.position[0]//100],16)%255
             self.error = 1
+            self.color = int(reader.getMatrix()[(self.position[1]//100)][(self.position[0]//100 + displayer.tileOffset)%len(reader.getMatrix()[0])],16)%255 
         except:
             self.error = 0
             self.color = 255
-            if reader.getMatrix() != []:
-                print(reader.getMatrix())
+
 
     def drawSelf(self):
-        pygame.draw.rect(displayer.screen, (self.color,self.color * self.error,self.color*self.error), (self.position[0],self.position[1],self.size,self.size))
+        pygame.draw.rect(displayer.screen, (self.color,self.color*self.error,self.color*self.error), (self.position[0],self.position[1],self.size,self.size))
+        if self.color != self.prevColor:
+            displayer.setOffset(self.position[0]//100)
+        self.prevColor = self.color
+            
 
         
 
