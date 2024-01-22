@@ -23,7 +23,8 @@ class Brain():
         self._buttonsDown = ['0', '0', '0', '0', '0', '0']
 
     def addPress(self, min, max):
-        self._presses.append(Button(random.randint(0, 5), random.randint(int(min*10), int(max*10))/10))
+        self._presses.append(Button(random.randint(
+            0, 5), random.randint(int(min*10), int(max*10))/10))
 
     def getPresses(self):
         return self._presses()
@@ -40,7 +41,7 @@ class Brain():
                 self._buttonsDown[press._buttonId] = "1"
 
     def writeToInputs(self):
-        self.__inputs = open("C:\Users\ohamm\Desktop\NEA\inputs", "w")
+        self.__inputs = open("inputs", "w")
         self.__inputs.write("\n".join(self._buttonsDown))
         self.__inputs.close()
 

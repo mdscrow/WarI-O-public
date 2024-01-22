@@ -1,5 +1,5 @@
 function HandleBotKeys()
-    F = io.open("C:/Users/ohamm/Desktop/NEA/inputs", 'r')
+    F = io.open("inputs", 'r')
     Increment = 0
     for i in F:lines() do
         if i == '1' then
