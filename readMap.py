@@ -1,4 +1,4 @@
-#bad code, make better later
+# bad code, make better later
 
 import pygame
 
@@ -19,18 +19,18 @@ class Reader():
         self.createMatrix()
 
     def getValuesToRead(self):
-        f = open("C:/Users/ohamm/Desktop/NEA/mapdata.scrow","r")
+        f = open("mapdata.scrow", "r")
         temp = f.read()
         f.close
         templist = [temp[i:i+16] for i in range(0, len(temp), 16)]
         importantLines = []
         for i in range(len(templist)):
-            if i%4 <= 1:
+            if i % 4 <= 1:
                 importantLines.append(templist[i])
         finalString = ""
         for line in importantLines:
             for char in range(len(line)):
-                if char%2 == 0:
+                if char % 2 == 0:
                     finalString += line[char]
         self.unicodeString = finalString
 
@@ -39,18 +39,20 @@ class Reader():
         for i in range(len(returnList)):
             returnList[i] = format(ord(returnList[i]), "x")
         self.hexList = returnList
-    
+
     def createMatrix(self):
-        self.matrix = [self.hexList[i:i+16] for i in range(0, len(self.hexList), 16)]
+        self.matrix = [self.hexList[i:i+16]
+                       for i in range(0, len(self.hexList), 16)]
 
     def getUnicodeString(self):
         return self.unicodeString()
-    
+
     def getHexList(self):
         return self.hexList
-        
+
     def getMatrix(self):
         return self.matrix
+
 
 class Displayer():
     def __init__(self) -> None:
@@ -59,36 +61,44 @@ class Displayer():
         self.w = 16 * self.tileSize
         self.h = len(reader.getMatrix())*100
         self.tiles = []
-    
+        self.scaleX = 1
+        self.scaleY = 1
+
     def pygameStartup(self):
         pygame.init()
-        self.screen = pygame.display.set_mode((self.w, self.h))
+        self.screen = pygame.display.set_mode(
+            (self.w, self.h), pygame.RESIZABLE)
         displayer.screen.fill("black")
         for y in range(len(reader.getMatrix())):
             for x in range(16):
-                self.tiles.append(Tile([x*100,y*100],reader.getMatrix()[y][x],self.tileSize))
+                self.tiles.append(
+                    Tile([x*100, y*100], reader.getMatrix()[y][x], self.tileSize))
 
     def pygameUpdate(self):
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.quit()
-            for tile in self.tiles:
-                tile.updateColors()
-                tile.drawSelf()
-            pygame.display.flip()
-            self.clock.tick(60)
-    
-    def setOffset(self,val):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+            elif event.type == pygame.VIDEORESIZE:
+                self.screen = pygame.display.set_mode(
+                    (event.w, event.h), pygame.RESIZABLE)
+                self.scaleX = event.w/self.w
+                self.scaleY = event.h/self.h
+        for tile in self.tiles:
+            tile.updateColors()
+            tile.drawSelf()
+        pygame.display.flip()
+        self.clock.tick(60)
+
+    def setOffset(self, val):
         self.getOffset = val
-            
+
 
 class Tile():
-    def __init__(self,pos,val,size):
+    def __init__(self, pos, val, size):
         self.error = 1
         self.position = pos
         self.value = val
-        self.color = int(val,16)
-        self.prevColor = self.color
+        self.color = int(val, 16)
         self.size = size
         self.drawSelf()
 
@@ -96,18 +106,15 @@ class Tile():
 
         try:
             self.error = 1
-            self.color = int(reader.getMatrix()[(self.position[1]//100)][(self.position[0]//100)%len(reader.getMatrix()[0])],16)%255 
+            self.color = int(reader.getMatrix()[
+                             (self.position[1]//100)][(self.position[0]//100) % len(reader.getMatrix()[0])], 16) % 255
         except:
             self.error = 0
             self.color = 255
 
-
     def drawSelf(self):
-        pygame.draw.rect(displayer.screen, (self.color,self.color*self.error,self.color*self.error), (self.position[0],self.position[1],self.size,self.size))
-            
-
-        
-
+        pygame.draw.rect(displayer.screen, (self.color, self.color*self.error, self.color *
+                                            self.error), (self.position[0] * displayer.scaleX, self.position[1] * displayer.scaleY, self.size * displayer.scaleX, self.size * displayer.scaleY))
 
 
 reader = Reader()
