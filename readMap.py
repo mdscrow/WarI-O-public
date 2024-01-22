@@ -81,8 +81,14 @@ class Displayer():
             elif event.type == pygame.VIDEORESIZE:
                 self.screen = pygame.display.set_mode(
                     (event.w, event.h), pygame.RESIZABLE)
-                self.scaleX = event.w/self.w
-                self.scaleY = event.h/self.h
+                try:
+                    self.scaleX = event.w/self.w
+                except:
+                    self.scaleX = 1
+                try:
+                    self.scaleY = event.h/self.h
+                except:
+                    self.scaleY = 1
         for tile in self.tiles:
             tile.updateColors()
             tile.drawSelf()
