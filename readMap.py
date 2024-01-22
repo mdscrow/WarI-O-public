@@ -114,9 +114,11 @@ class Tile():
     def updateColors(self):
 
         try:
+            checkY = self.position[1] // 100
+            checkX = self.position[0] // 100
             self.error = 1
             self.color = int(reader.getMatrix()[
-                             (self.position[1]//100)][(self.position[0]//100) % len(reader.getMatrix()[0])], 16) % 255
+                             checkY][checkX], 16) % 255
         except:
             self.error = 0
             self.color = 255
