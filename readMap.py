@@ -20,7 +20,10 @@ class Reader():
 
     def getValuesToRead(self):
         f = open("mapdata.scrow", "r")
-        temp = f.read()
+        try:
+            temp = f.read()
+        except:
+            temp = "0"*1024  # 16*16*4
         f.close
         templist = [temp[i:i+16] for i in range(0, len(temp), 16)]
         importantLines = []
