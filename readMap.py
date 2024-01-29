@@ -19,9 +19,12 @@ class Reader():
         self.createMatrix()
 
     def getValuesToRead(self):
-        f = open("mapdata.scrow", "r")
+        filename = 'data.scrow'
+        if filename.split(".")[-1] != "scrow":
+            raise Exception("File is not a .scrow file")
+        f = open(filename, "r")
         try:
-            temp = f.read()
+            temp = f.read().split("\n!N!N!N!N\n")[0]
         except:
             temp = "0"*1024  # 16*16*4
         f.close
@@ -110,6 +113,9 @@ class Tile():
         self.color = int(val, 16)
         self.size = size
         self.drawSelf()
+
+    def determineOffset(self):
+        pass
 
     def updateColors(self):
 
