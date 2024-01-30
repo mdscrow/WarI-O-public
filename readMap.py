@@ -23,8 +23,10 @@ class Reader():
         if filename.split(".")[-1] != "scrow":
             raise Exception("File is not a .scrow file")
         f = open(filename, "r")
+        fl = f.read().split("\n!N!N!N!N\n")
+        self.offset = int(fl[1] * 100)
         try:
-            temp = f.read().split("\n!N!N!N!N\n")[0]
+            temp = fl[0]
         except:
             temp = "0"*1024  # 16*16*4
         f.close
@@ -58,6 +60,9 @@ class Reader():
 
     def getMatrix(self):
         return self.matrix
+
+    def getOffset(self):
+        return self.offset
 
 
 class Displayer():
@@ -131,7 +136,7 @@ class Tile():
 
     def drawSelf(self):
         pygame.draw.rect(displayer.screen, (self.color, self.color*self.error, self.color *
-                                            self.error), (self.position[0] * displayer.scaleX, self.position[1] * displayer.scaleY, self.size * displayer.scaleX, self.size * displayer.scaleY))
+                                            self.error), (((self.position[0]+reader.getOffset()) % 1600) * displayer.scaleX, self.position[1] * displayer.scaleY, self.size * displayer.scaleX, self.size * displayer.scaleY))
 
 
 reader = Reader()
