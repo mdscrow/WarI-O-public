@@ -7,7 +7,7 @@ local function getEnemies()
 end
 
 local function getOffset()
-    Offset = (emu:read16(51810) // 8) % 16
+    Offset = (emu:read16(51812) // 8) % 16
 end
 
 local function writeFile()

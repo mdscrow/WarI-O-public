@@ -24,11 +24,12 @@ class Reader():
             raise Exception("File is not a .scrow file")
         f = open(filename, "r")
         fl = f.read().split("\n!N!N!N!N\n")
-        self.offset = int(fl[1] * 100)
         try:
             temp = fl[0]
+            self.offset = int(fl[1] * 100)
         except:
             temp = "0"*1024  # 16*16*4
+            self.offset = 0
         f.close
         templist = [temp[i:i+16] for i in range(0, len(temp), 16)]
         importantLines = []
