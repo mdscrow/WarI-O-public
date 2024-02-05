@@ -35,12 +35,13 @@ class ScrowInterpreter:
         for byte in self.f.read(self.ENEMY_LENGTH):
             self._enemyInfo.append(byte)
         self._enemyPos = []
-        self._enemyPos = [self._enemyInfo[5], self._enemyInfo[3]]
+        self._enemyPos = [self._enemyInfo[2], self._enemyInfo[3],
+                          self._enemyInfo[4], self._enemyInfo[5]]
 
     def updateWario(self):
         self.warioPos = []
-        self.f.seek(self.MAP_LENGTH + self.ENEMY_LENGTH+1)
-        for byte in self.f.read(2):
+        self.f.seek(self.MAP_LENGTH + self.ENEMY_LENGTH)
+        for byte in self.f.read(4):
             self.warioPos.append(byte)
 
     def getMap(self):
@@ -52,8 +53,11 @@ class ScrowInterpreter:
         elif selector == 1:
             return self._enemyPos
 
+    def getWario(self):
+        return self.warioPos
+
 
 scri = ScrowInterpreter()
 while True:
     scri.updateValues()
-    print(scri.getEnemy())
+    print(scri.getWario(), scri.getEnemy(1))
