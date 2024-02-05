@@ -1,5 +1,3 @@
-import pygame
-
 
 class ScrowInterpreter:
 
@@ -38,4 +36,4 @@ class ScrowInterpreter:
 scri = ScrowInterpreter
 
 scri.updateValues()
-print(scri.getEnemy)
+print(scri.getEnemy())
