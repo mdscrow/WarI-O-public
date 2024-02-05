@@ -60,4 +60,4 @@ class ScrowInterpreter:
 scri = ScrowInterpreter()
 while True:
     scri.updateValues()
-    print(scri.getWario(), scri.getEnemy(1))
+    print(scri.getWario(), scri.getEnemy())
