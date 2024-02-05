@@ -1,14 +1,34 @@
 
 class ScrowInterpreter:
 
-    DG1_LENGTH = 768
-    DG2_LENGTH = 256
-    DG3_LENGTH = 4
-
     def __init__(self):
-        self._dg1Data = []
-        self._dg3Pos = []
-        self._dg2Info = []
+        self.outputVals = []
+        self.setupFileValues()
+
+    # sets up how many groups of data are present in the file. Based on the header
+
+    def setupFileValues(self):
+        # data lengths
+        self.DATA_LENGTHS = []  # the list of constants in which the lengths are stored
+        f = open('data.scrow')
+        header = f.readline().strip()  # just gets the first line with whitespace removed
+        for length in len(header.split(",")):
+            # splits at every comma and appends that as an integer into the list
+            self.DATA_LENGTHS.append(int(length))
+        f.close()
+
+    # dg = datagroup, hp = headPositon, dr = dataRead
+    def recursiveDataReading(self, dr=[], dg=0, hp=0):
+        pass
+        # gets the data using datalengths[dg] and seek(hp)
+        # dataread = dr
+        # appends the data to dataread
+        # datagroup = dg + 1
+        # headPosition = hp + datalengths[dg]
+        # if not the last in thee list
+        # return self.recursiveDataReading(datagroup,headPosition)
+        # else
+        # return dataread
 
     def updateValues(self):
         self.f = open('data.scrow', 'rb')
@@ -48,3 +68,6 @@ class ScrowInterpreter:
 
     def dGet3(self):
         return self._dg3Pos
+
+
+sint = ScrowInterpreter()
