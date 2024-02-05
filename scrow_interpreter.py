@@ -1,51 +1,50 @@
 
 class ScrowInterpreter:
 
-    MAP_LENGTH = 768
-    ENEMY_LENGTH = 256
+    DG1_LENGTH = 768
+    DG2_LENGTH = 256
+    DG3_LENGTH = 4
 
     def __init__(self):
-        self._mapVals = []
-        self.warioPos = []
-        self._enemyInfo = []
-        self._enemyPos = []
+        self._dg1Data = []
+        self._dg3Pos = []
+        self._dg2Info = []
 
     def updateValues(self):
         self.f = open('data.scrow', 'rb')
         try:
-            self.updateMap()
-            self.updateEnemy()
-            self.updateWario()
+            self.updateDg1()  # DataGroup 1
+            self.updateDg2()  # DataGroup 2
+            self.updateDg3()  # DataGroup 3
         except:
-            self._mapVals = []
-            self.warioPos = []
-            self._enemyInfo = []
-            self._enemyPos = []
+            self._dg1Data = []
+            self._dg2Data = []
+            self._dg3Data = []
         self.f.close()
 
-    def updateMap(self):
+    def updateDg1(self):
         self.f.seek(0)
-        self._mapVals = []
-        for byte in self.f.read(self.MAP_LENGTH):
-            self._mapVals.append(byte)
+        self._dg1Data = []
+        for byte in self.f.read(self.DG1_LENGTH):
+            self._dg1Data.append(byte)
 
-    def updateEnemy(self):
-        self._enemyInfo = []
-        self.f.seek(self.MAP_LENGTH)
-        for byte in self.f.read(self.ENEMY_LENGTH):
-            self._enemyInfo.append(byte)
+    def updateDg2(self):
+        self._dg2Data = []
+        self.f.seek(self.DG1_LENGTH)
+        for byte in self.f.read(self.DG2_LENGTH):
+            self._dg2Data.append(byte)
 
-    def updateWario(self):
-        self.warioPos = []
-        self.f.seek(self.MAP_LENGTH + self.ENEMY_LENGTH)
-        for byte in self.f.read(4):
-            self.warioPos.append(byte)
+    def updateDg3(self):
+        self._dg3Data = []
+        self.f.seek(self.DG1_LENGTH + self.DG2_LENGTH)
+        for byte in self.f.read(self.DG3_LENGTH):
+            self._dg3Data.append(byte)
 
-    def getMap(self):
-        return self._mapVals
+    def dGet1(self):
+        return self._dg1Data
 
-    def getEnemy(self):
-        return self._enemyInfo
+    def dGet2(self):
+        return self._dg2Info
 
-    def getWario(self):
-        return self.warioPos
+    def dGet3(self):
+        return self._dg3Pos
