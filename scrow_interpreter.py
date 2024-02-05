@@ -27,17 +27,17 @@ class ScrowInterpreter:
 
     # dg = datagroup, hp = headPositon, dr = dataRead
     def recursiveDataReading(self, dr=[], dg=0, hp=0):
-        print("reccursing")
         pass
         # dataread = dr
         dataRead = dr
+        currentlyReading = []
         # gets the data using datalengths[dg] and seek(hp)
         self.f.seek(hp)
         for byte in self.f.read(self.DATA_LENGTHS[dg]):
-            # appends the data to dataread
-            dataRead.append(byte)
+            currentlyReading.append(byte)
         dataGroup = dg + 1
         headPosition = hp + self.DATA_LENGTHS[dg]
+        dataRead.append(currentlyReading)
         # if not the last in thee list
         if dg < len(self.DATA_LENGTHS)-1:
             # return self.recursiveDataReading(dataread,datagroup,headPosition)
@@ -45,7 +45,6 @@ class ScrowInterpreter:
         # else
         # return dataread
         else:
-            print('donee')
             return dataRead
 
     def getData(self, index='*'):
@@ -53,8 +52,3 @@ class ScrowInterpreter:
             return self.outputVals
         else:
             return self.outputVals[int(index)]
-
-
-sint = ScrowInterpreter()
-sint.UpdateData()
-sint.getData()
