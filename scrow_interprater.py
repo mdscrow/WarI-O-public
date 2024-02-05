@@ -7,26 +7,35 @@ class ScrowInterpreter:
     ENEMY_LENGTH = 16
 
     def __init__(self):
-        self.mapVals = []
+        self._mapVals = []
+        self._enemyInfo = []
 
     def updateValues(self):
         self.f = open('data.scrow', 'rb')
         self.updateMap()
         self.updateEnemy()
+        self.f.close()
 
     def updateMap(self):
         self.f.seek(0)
-        self.mapVals = []
+        self._mapVals = []
         for byte in self.f.read(self.MAP_LENGTH):
-            self.mapVals.append(byte)
+            self._mapVals.append(byte)
 
     def updateEnemy(self):
-        self.enemyInfo = []
+        self._enemyInfo = []
         self.f.seek(self.MAP_LENGTH + 1)
         for byte in self.f.read(self.ENEMY_LENGTH):
-            self.enemyInfo.append(byte)
+            self._enemyInfo.append(byte)
+
+    def getMap(self):
+        return self._mapVals
+
+    def getEnemy(self):
+        return self._enemyInfo
 
 
 scri = ScrowInterpreter
 
-scri.updateEnemy()
+scri.updateValues()
+print(scri.getEnemy)
