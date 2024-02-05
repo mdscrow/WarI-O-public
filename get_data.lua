@@ -3,7 +3,7 @@ local function getTiles()
 end
 
 local function getWarioPos()
-    return emu:read8(51809, 4)
+    return emu:readRange(51809, 4)
 end
 
 local function getClosestEnemy()
@@ -13,8 +13,7 @@ end
 
 local function writeFile()
     local datafile = io.open("/Users/owen/NEA/WarI-O/data.scrow", "w")
-    datafile:write(getTiles(), getClosestEnemy(),
-        getWarioPos())
+    datafile:write(getTiles(), getClosestEnemy(), getWarioPos())
     datafile:close()
 end
 
