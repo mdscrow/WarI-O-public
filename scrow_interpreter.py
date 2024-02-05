@@ -2,6 +2,7 @@
 class ScrowInterpreter:
 
     def __init__(self):
+
         self.outputVals = []
         self.setupFileValues()
 
@@ -17,57 +18,37 @@ class ScrowInterpreter:
             self.DATA_LENGTHS.append(int(length))
         f.close()
 
+    def UpdateData(self):
+        self.outputVals = self.recursiveDataReading()
+
     # dg = datagroup, hp = headPositon, dr = dataRead
     def recursiveDataReading(self, dr=[], dg=0, hp=0):
         pass
-        # gets the data using datalengths[dg] and seek(hp)
         # dataread = dr
-        # appends the data to dataread
-        # datagroup = dg + 1
-        # headPosition = hp + datalengths[dg]
+        dataRead = dr
+        # gets the data using datalengths[dg] and seek(hp)
+        self.f.seek(hp)
+        for byte in self.f.read(self.DATA_LENGTHS[dg]):
+            # appends the data to dataread
+            dataRead.append(byte)
+        dataGroup = dg + 1
+        headPosition = hp + self.DATA_LENGTHS[dg]
         # if not the last in thee list
-        # return self.recursiveDataReading(datagroup,headPosition)
+        if dg < len(self.DATA_LENGTHS):
+            # return self.recursiveDataReading(dataread,datagroup,headPosition)
+            return self.recursiveDataReading(dataRead, dataGroup, headPosition)
         # else
         # return dataread
+        else:
+            return dataRead
 
-    def updateValues(self):
-        self.f = open('data.scrow', 'rb')
-        try:
-            self.updateDg1()  # DataGroup 1
-            self.updateDg2()  # DataGroup 2
-            self.updateDg3()  # DataGroup 3
-        except:
-            self._dg1Data = []
-            self._dg2Data = []
-            self._dg3Data = []
-        self.f.close()
-
-    def updateDg1(self):
-        self.f.seek(0)
-        self._dg1Data = []
-        for byte in self.f.read(self.DG1_LENGTH):
-            self._dg1Data.append(byte)
-
-    def updateDg2(self):
-        self._dg2Data = []
-        self.f.seek(self.DG1_LENGTH)
-        for byte in self.f.read(self.DG2_LENGTH):
-            self._dg2Data.append(byte)
-
-    def updateDg3(self):
-        self._dg3Data = []
-        self.f.seek(self.DG1_LENGTH + self.DG2_LENGTH)
-        for byte in self.f.read(self.DG3_LENGTH):
-            self._dg3Data.append(byte)
-
-    def dGet1(self):
-        return self._dg1Data
-
-    def dGet2(self):
-        return self._dg2Info
-
-    def dGet3(self):
-        return self._dg3Pos
+    def getData(self, index='*'):
+        if index == "*":
+            return self.outputVals
+        else:
+            return self.outputVals[int(index)]
 
 
 sint = ScrowInterpreter()
+sint.UpdateData
+sint.getData()
