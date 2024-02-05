@@ -7,7 +7,7 @@ local function getWarioPos()
 end
 
 local function getClosestEnemy()
-    return emu:readRange(53504, 16)
+    return emu:readRange(53248, 256)
 end
 
 
