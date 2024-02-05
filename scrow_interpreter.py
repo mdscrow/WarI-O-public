@@ -6,13 +6,21 @@ class ScrowInterpreter:
 
     def __init__(self):
         self._mapVals = []
+        self.warioPos = []
         self._enemyInfo = []
         self._enemyPos = []
 
     def updateValues(self):
         self.f = open('data.scrow', 'rb')
-        self.updateMap()
-        self.updateEnemy()
+        try:
+            self.updateMap()
+            self.updateEnemy()
+            self.updateWario()
+        except:
+            self._mapVals = []
+            self.warioPos = []
+            self._enemyInfo = []
+            self._enemyPos = []
         self.f.close()
 
     def updateMap(self):
@@ -29,17 +37,23 @@ class ScrowInterpreter:
         self._enemyPos = []
         self._enemyPos = [self._enemyInfo[5], self._enemyInfo[3]]
 
+    def updateWario(self):
+        self.warioPos = []
+        self.f.seek(self.MAP_LENGTH + self.ENEMY_LENGTH+1)
+        for byte in self.f.read(2):
+            self.warioPos.append(byte)
+
     def getMap(self):
         return self._mapVals
 
     def getEnemy(self, selector=0):
         if selector == 0:
             return self._enemyInfo
-        if selector == 1:
+        elif selector == 1:
             return self._enemyPos
 
 
 scri = ScrowInterpreter()
-
-scri.updateValues()
-print(scri.getEnemy(1))
+while True:
+    scri.updateValues()
+    print(scri.getEnemy())
