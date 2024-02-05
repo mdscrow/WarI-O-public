@@ -33,7 +33,7 @@ class ScrowInterpreter:
         return self._enemyInfo
 
 
-scri = ScrowInterpreter
+scri = ScrowInterpreter()
 
 scri.updateValues()
 print(scri.getEnemy())
