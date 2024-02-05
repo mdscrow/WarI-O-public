@@ -1,17 +1,27 @@
 
 class ScrowInterpreter:
 
-    def __init__(self):
+    def __init__(self, filepath=''):
 
+        self.path = self.checkFileValid(filepath)
         self.outputVals = []
-        self.setupFileValues()
+        self.setup()
 
     # sets up how many groups of data are present in the file. Based on the header
 
-    def setupFileValues(self):
+    def checkFileValid(self, path):
+
+        if path == '':
+            raise Exception('File not specified')
+        elif path.split(".")[-1] == 'scrow':
+            return path
+        else:
+            raise Exception('file not valid')
+
+    def setup(self):
         # data lengths
         self.DATA_LENGTHS = []  # the list of constants in which the lengths are stored
-        f = open('data.scrow', 'rb')
+        f = open(self.path, 'rb')
         header = f.readline().strip()  # just gets the first line with whitespace removed
         # converts from bin to string and removes the b''
         header = str(header).strip('b\'')
@@ -21,7 +31,7 @@ class ScrowInterpreter:
         f.close()
 
     def UpdateData(self):
-        self.f = open('data.scrow', 'rb')
+        self.f = open(self.path, 'rb')
         self.outputVals = self.recursiveDataReading()
         self.f.close()
 
@@ -38,12 +48,9 @@ class ScrowInterpreter:
         dataGroup = dg + 1
         headPosition = hp + self.DATA_LENGTHS[dg]
         dataRead.append(currentlyReading)
-        # if not the last in thee list
+        # if not the last in the list
         if dg < len(self.DATA_LENGTHS)-1:
-            # return self.recursiveDataReading(dataread,datagroup,headPosition)
             return self.recursiveDataReading(dataRead, dataGroup, headPosition)
-        # else
-        # return dataread
         else:
             return dataRead
 
@@ -52,3 +59,9 @@ class ScrowInterpreter:
             return self.outputVals
         else:
             return self.outputVals[int(index)]
+
+
+scri = ScrowInterpreter('data.scrow')
+scri.setup()
+scri.UpdateData()
+print(scri.getData())
