@@ -14,13 +14,10 @@ local function getClosestEnemy()
     return emu:readRange(53504, 16)
 end
 
-local function getOffset()
-    return (emu:read16(51811) // 256) % 16
-end
 
 local function writeFile()
     local datafile = io.open("/Users/owen/NEA/WarI-O/data.scrow", "w")
-    datafile:write(getTiles(), "\n!N!N!N!N\n", getOffset(), "\n!N!N!N!N\n", getClosestEnemy(), "\n!N!N!N!N\n",
+    datafile:write(getTiles(), getClosestEnemy(),
         getWarioX(), getWarioY())
     datafile:close()
 end
