@@ -84,6 +84,12 @@ class Dot:
         self.color[1] += randint(8)
         self.color[2] += randint(8)
 
+    def move(self, step):
+        self.acc[0] += self.instructions[step][0]
+        self.acc[1] += self.instructions[step][1]
+        self.pos[0] += self.acc[0]
+        self.pos[1] += self.acc[1]
+
     def getPos(self):
         return self.pos
 
