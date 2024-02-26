@@ -7,17 +7,22 @@ class Populator:
         self.PrevDots = []
         self.CurrentDots = []
         self.numDots = 0
+        self.numInstructions = 0
         self.mutChance = 0
         self.totalPerf = 0
         self.individualPerfs = []
         self.eden = True  # first generation?
 
     def createNewBatch(self, eden):
+        self.PrevDots = self.CurrentDots
+        self.CurrentDots = []
         if eden:
             for dot in range(self.numDots):
-                self.CurrentDots.append(Dot(0))
+                self.CurrentDots.append(Dot(0, self.numInstructions))
+                self.eden = False
         else:
-            pass  # inhert / mutation code
+            for dot in range(self.numDots):
+                self.CurrentDots.append()  # still need more data for this unfinished for now
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
@@ -47,10 +52,46 @@ class Environment:
 
 
 class Dot:
-    def __init__(self, parent):
+    def __init__(self, parent, numInstructions=0):
         self.instructions = []
+        self.pos = []
+        self.acc = []
+        self.numInstructions = numInstructions
         self.parent = parent
-        self.color = ()
+        self.color = (0, 0, 0)
+        self.isDead = False
+
+    def inheret(self):
+
+        if self.parent == 0:  # if no parent
+            for instruction in range(self.numInstructions):
+                self.instructions.append([randint(-1, 1), randint(-1, 1)])
+            self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
+
+        else:  # if parent
+            self.instructions = self.parent.getInstructions()
+            self.color = self.parent.getColor()
+
+    def mutate(self, mutChance):
+        # instructions
+        for instruction in self.instructions():
+            roll = randint(0, 1000)
+            if roll <= mutChance:
+                instruction[0] = randint(-1, 1)
+                instruction[1] = randint(-1, 1)
+        # color
+        self.color[0] += randint(8)
+        self.color[1] += randint(8)
+        self.color[2] += randint(8)
+
+    def getPos(self):
+        return self.pos
+
+    def getColor(self):
+        return self.color
+
+    def getIntructions(self):
+        return self.instructions
 
 
 e = Environment()
