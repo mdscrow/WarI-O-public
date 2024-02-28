@@ -1,4 +1,5 @@
 from random import randint
+from math import sqrt
 import pygame
 
 
@@ -28,9 +29,14 @@ class Populator:
         for dot in self.CurrentDots:
             dot.mutate(self.mutChance)
 
+    def getNumInstructions(self):
+        return self.numInstructions
+
 
 class Environment:
-    def __init__(self):
+    def __init__(self, populator, maxGoalProximity):
+        self.maxGoalProximity = maxGoalProximity
+        self.populator = populator
         self.currentDots = []
         self.goalPos = []
         self.goalRad = 0
@@ -41,7 +47,11 @@ class Environment:
 
     def drawDots(self):
         for dot in self.currentDots:
-            pygame.draw.circle(self.screen, dot.getColor(), dot.getPos())
+            pygame.draw.circle(self.screen, dot.getColor(),
+                               dot.getPos(), 3)
+
+    def drawGoal(self):
+        pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos)
 
     def pygameUpdates(self):
         self.drawDots()
@@ -50,9 +60,40 @@ class Environment:
             if event.type == pygame.QUIT:
                 pygame.quit()
 
+    def runDots(self):
+        for step in range(self.populator.getNumInstructions()):
+            numDead = 0
+            for dot in self.currentDots:
+                if not dot.getIsDead():
+                    numDead += 1
+                    dot.move(step)
+                if numDead >= len(self.currentDots()):
+                    self.end()
+            self.drawDots()
+
+    def end(self):
+        for dot in self.currentDots():
+            dot.eval = self.evaluate(dot)
+
+    def evaluate(self, dot):
+        # goal proximity
+        evaluationScore = 0
+        if self.hasWon:
+            goalDistance = 0
+        else:
+            xFromGoal = self.goalPos[0] - dot.getPos()[0]
+            yFromGoal = self.goalPos[1] - dot.getPos()[1]
+            goalDistance = sqrt(xFromGoal**2 + yFromGoal**2)
+        evaluationScore += self.maxGoalProximity - goalDistance
+        # turns before win
+        if self.hasWon:
+            self.populator.getNumInstructions() - dot.get
+
 
 class Dot:
     def __init__(self, parent, numInstructions=0):
+        self.eval = 0
+        self.wonStep = 0
         self.instructions = []
         self.pos = []
         self.acc = []
@@ -60,6 +101,7 @@ class Dot:
         self.parent = parent
         self.color = (0, 0, 0)
         self.isDead = False
+        self.wonGame = False
 
     def inheret(self):
 
@@ -98,6 +140,15 @@ class Dot:
 
     def getIntructions(self):
         return self.instructions
+
+    def hasWon(self):
+        return self.wonGame
+
+    def getTurnsBeforeWon(self):
+        return self.wonStep
+
+    def getIsDead(self):
+        return self.isDead
 
 
 e = Environment()
