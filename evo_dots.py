@@ -158,7 +158,7 @@ class Dot: # individual dots that are what learn to reach the goal
             self.isDead = True
             self.wonGame = True
         
-    def getScalarDistance(self,a,b):
+    def getScalarDistance(self,a,b): #returns the scalar distance between 2 sets of coordinates
         distX = a[0]-b[0]
         distY = a[1]-b[1]
         scalarDistance = sqrt(distX**2 + distY**2)
