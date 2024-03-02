@@ -40,6 +40,11 @@ class Populator: #creates the new dots and launches the environments,
     def getNumInstructions(self):
         return self.numInstructions
 
+    def runNewEnvironment(self):
+        environment = Environment()
+        input("New environment starting. To continue press enter...")
+        environment.runDots()
+        print("Environment Finished")
 
 class Environment: #one created for every generation, simulates them and evaluates them
     def __init__(self, populator, maxGoalProximity):
