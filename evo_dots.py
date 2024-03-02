@@ -117,13 +117,14 @@ class Environment: #one created for every generation, simulates them and evaluat
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
+            evaluationScore += 1000 #victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
         # turns before win
         if dot.hasWon():
-            evaluationScore -= dot.getTurnsBeforeWon()
-        return evaluationScore
+            evaluationScore -= dot.getTurnsBeforeWon() 
+        return int(evaluationScore)
     
     def visualUpdates(self):
         self.checkEvents()
@@ -211,7 +212,7 @@ class Dot: # individual dots that are what learn to reach the goal
     def getColor(self):
         return self.color
 
-    def getIntructions(self):
+    def getInstructions(self):
         return self.instructions
 
     def hasWon(self):
