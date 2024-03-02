@@ -2,9 +2,16 @@ from random import randint
 from math import sqrt
 import pygame
 
+class Constants: #contains constants
+    SCREEN_HEIGHT = 250
+    SCREEN_WIDTH = 250
+# multiple classes need these constants and this seemed like a better idea rather than
+# defining them in every class or passing them through as parameters 
+    
 
+        
 
-class Populator: #creates the new dots and launches the environments
+class Populator: #creates the new dots and launches the environments, 
     def __init__(self) -> None:
         self.PrevDots = []
         self.CurrentDots = []
@@ -20,7 +27,7 @@ class Populator: #creates the new dots and launches the environments
         self.CurrentDots = []
         if eden:
             for dot in range(self.numDots):
-                self.CurrentDots.append(Dot(0, self.numInstructions))
+                self.CurrentDots.append(Dot(0,[self.SCREEN_WIDTH,self.SCREEN_HEIGHT],self. self.numInstructions))
                 self.eden = False
         else:
             for dot in range(self.numDots):
@@ -36,6 +43,7 @@ class Populator: #creates the new dots and launches the environments
 
 class Environment: #one created for every generation, simulates them and evaluates them
     def __init__(self, populator, maxGoalProximity):
+        self.constants = Constants()
         self.maxGoalProximity = maxGoalProximity
         self.populator = populator
         self.currentDots = []
@@ -43,7 +51,7 @@ class Environment: #one created for every generation, simulates them and evaluat
         self.goalRad = 0
 
     def pygameSetup(self): # creates the screen
-        self.screen = pygame.display.set_mode((250, 250))
+        self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
         self.screen.fill((255, 255, 255))
 
     def drawDots(self): #draws each dot in its color and position, currently using radius of 3
@@ -95,6 +103,7 @@ class Environment: #one created for every generation, simulates them and evaluat
 
 class Dot: # individual dots that are what learn to reach the goal
     def __init__(self, parent, numInstructions=0):
+        self.constants = Constants()
         self.eval = 0
         self.wonStep = 0
         self.instructions = []
@@ -136,7 +145,7 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def checkForDeath(self): #checks for conditions meaning that this cell is dead
         #position
-        if 0 < self.pos(0) or self.pos(0) > 250:
+        if 0 < self.pos(0) or self.pos(0) > self.constants.SCREEN_WIDTH:
             pass
 #----------------Getters and Setters from here----------------#
     def getPos(self):
@@ -161,9 +170,6 @@ class Dot: # individual dots that are what learn to reach the goal
         self.eval = val
 
 if __name__ == '__main__': #runs if this file is run
-
-    SCREEN_HEIGHT = 250
-    SCREEN_WIDTH = 250
 
     e = Environment()
     e.pygameSetup()
