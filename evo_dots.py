@@ -24,6 +24,7 @@ class Populator: #creates the new dots and launches the environments,
         self.numInstructions = 50 #
         self.mutChance = 0.12 #
         self.eden = True  # first generation?
+        self.pygameSetup()
 
     def createNewBatch(self):
         self.CurrentDots = []
@@ -52,6 +53,10 @@ class Populator: #creates the new dots and launches the environments,
     def getNumInstructions(self):
         return self.numInstructions
 
+    def pygameSetup(self): # creates the screen
+        self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
+        self.screen.fill((255, 255, 255))
+
     def runNewEnvironment(self):
         environment = Environment(self,self.CurrentDots, self.goalPos,self.goalRad, self.maxGoalScore)
         # input("New environment starting. To continue press enter...")
@@ -73,19 +78,14 @@ class Environment: #one created for every generation, simulates them and evaluat
         self.currentDots = currentDots
         self.goalPos = goalPos
         self.goalRad = goalRad
-        self.pygameSetup()
-
-    def pygameSetup(self): # creates the screen
-        self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
-        self.screen.fill((255, 255, 255))
-
+        
     def drawDots(self): #draws each dot in its color and position, currently using radius of 3
         for dot in self.currentDots:
-            pygame.draw.circle(self.screen, dot.getColor(),
+            pygame.draw.circle(self.populator.screen, dot.getColor(),
                                dot.getPos(), 3)
 
     def drawGoal(self): #draws the goal
-        pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos, self.goalRad)
+        pygame.draw.circle(self.populator.screen, (0, 0, 0), self.goalPos, self.goalRad)
 
     def checkEvents(self): #just handles pygame events
         for event in pygame.event.get():
@@ -130,7 +130,7 @@ class Environment: #one created for every generation, simulates them and evaluat
     
     def visualUpdates(self):
         self.checkEvents()
-        self.screen.fill((255,255,255))
+        self.populator.screen.fill((255,255,255))
         self.drawGoal()
         self.drawDots()
         pygame.display.flip()
