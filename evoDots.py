@@ -73,12 +73,12 @@ class Environment:
 
     def end(self):
         for dot in self.currentDots():
-            dot.eval = self.evaluate(dot)
+            dot.setEval(self.evaluate(dot))
 
     def evaluate(self, dot):
         # goal proximity
         evaluationScore = 0
-        if self.hasWon:
+        if dot.hasWon():
             goalDistance = 0
         else:
             xFromGoal = self.goalPos[0] - dot.getPos()[0]
@@ -86,8 +86,9 @@ class Environment:
             goalDistance = sqrt(xFromGoal**2 + yFromGoal**2)
         evaluationScore += self.maxGoalProximity - goalDistance
         # turns before win
-        if self.hasWon:
-            self.populator.getNumInstructions() - dot.get
+        if dot.hasWon():
+            evaluationScore -= dot.getTurnsBeforeWon()
+        return evaluationScore
 
 
 class Dot:
@@ -132,6 +133,9 @@ class Dot:
         self.pos[0] += self.acc[0]
         self.pos[1] += self.acc[1]
 
+    def checkForDeath(self):
+        pass
+
     def getPos(self):
         return self.pos
 
@@ -149,6 +153,9 @@ class Dot:
 
     def getIsDead(self):
         return self.isDead
+
+    def setEval(self, val):
+        self.eval = val
 
 
 e = Environment()
