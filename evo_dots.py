@@ -43,6 +43,7 @@ class Populator: #creates the new dots and launches the environments,
 
 class Environment: #one created for every generation, simulates them and evaluates them
     def __init__(self, populator, maxGoalProximity):
+        self.clock = pygame.time.Clock()
         self.constants = Constants()
         self.maxGoalProximity = maxGoalProximity
         self.populator = populator
@@ -63,7 +64,6 @@ class Environment: #one created for every generation, simulates them and evaluat
         pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos, self.goalRad)
 
     def pygameUpdates(self): #just handles pygame.flip and pygame events for now
-        self.drawDots()
         pygame.display.flip()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -71,12 +71,13 @@ class Environment: #one created for every generation, simulates them and evaluat
 
     def runDots(self): #runs through every dot and makes them move and check if theyre dead
         for step in range(self.populator.getNumInstructions()):
+            self.clock.tick(60)
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
                     numDead += 1
                     dot.move(step)
-                    dot.checkForDeath()
+                    dot.checkForDeath(self.goalPos,self.goalRad)
                 if numDead >= len(self.currentDots()):
                     self.end()
             self.drawDots()
@@ -91,14 +92,15 @@ class Environment: #one created for every generation, simulates them and evaluat
         if dot.hasWon():
             goalDistance = 0
         else:
-            xFromGoal = self.goalPos[0] - dot.getPos()[0]
-            yFromGoal = self.goalPos[1] - dot.getPos()[1]
-            goalDistance = sqrt(xFromGoal**2 + yFromGoal**2)
+            goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
         # turns before win
         if dot.hasWon():
             evaluationScore -= dot.getTurnsBeforeWon()
         return evaluationScore
+    
+    def environmentHandler(self):
+        self.runDots()
 
 
 class Dot: # individual dots that are what learn to reach the goal
@@ -143,14 +145,24 @@ class Dot: # individual dots that are what learn to reach the goal
         self.pos[0] += self.acc[0]
         self.pos[1] += self.acc[1]
 
-    def checkForDeath(self): #checks for conditions meaning that this cell is dead
-        #position
+    def checkForDeath(self, goalPos, goalRad): #checks for conditions meaning that this cell is dead
+        # boundary
         if 0 < self.pos(0) or self.pos(0) > self.constants.SCREEN_WIDTH:
             self.isDead = True
             self.wonGame = False
         if 0 < self.pos(1) or self.pos(1) > self.constants.SCREEN_HEIGHT:
             self.isDead = True
             self.wonGame = False
+        # goal
+        if self.getScalarDistance(self.pos,goalPos) <= goalRad:
+            self.isDead = True
+            self.wonGame = True
+        
+    def getScalarDistance(self,a,b):
+        distX = a[0]-b[0]
+        distY = a[1]-b[1]
+        scalarDistance = sqrt(distX**2 + distY**2)
+        return scalarDistance
         
 #----------------Getters and Setters from here----------------#
     def getPos(self):
