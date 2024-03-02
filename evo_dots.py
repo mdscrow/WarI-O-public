@@ -51,6 +51,7 @@ class Populator: #creates the new dots and launches the environments,
         input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")
+        
 
 class Environment: #one created for every generation, simulates them and evaluates them
     def __init__(self, populator,currentDots,goalPos,goalRad,maxGoalProximity):
@@ -96,8 +97,9 @@ class Environment: #one created for every generation, simulates them and evaluat
 
     def end(self):
         for dot in self.currentDots():
-            dot.setEval(self.evaluate(dot))
-            self.totalEval += dot.getEval()
+            evalue = self.evaluate(dot)
+            dot.setEval(evalue)
+            self.totalEval += evalue
 
     def evaluate(self, dot): #calculates an eval score for the dot passed in
         # goal proximity
@@ -114,6 +116,12 @@ class Environment: #one created for every generation, simulates them and evaluat
     
     def environmentHandler(self):
         self.runDots()
+
+    def getDots(self):
+        return self.currentDots
+    
+    def getTotalEval(self):
+        return self.totalEval
 
 
 class Dot: # individual dots that are what learn to reach the goal
