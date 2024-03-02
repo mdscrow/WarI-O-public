@@ -96,9 +96,10 @@ class Environment: #one created for every generation, simulates them and evaluat
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
-                    numDead += 1
                     dot.move(step)
                     dot.checkForDeath(self.goalPos,self.goalRad,step)
+                else:
+                    numDead += 1
                 if numDead >= len(self.currentDots):
                     self.end()
             self.visualUpdates()
@@ -156,7 +157,7 @@ class Dot: # individual dots that are what learn to reach the goal
     def inheret(self): #creates the base instructions for the dot
         if self.parent == 0:  # if no parent
             for instruction in range(self.numInstructions):
-                self.instructions.append([randint(-1, 1), randint(-1, 1)])
+                self.instructions.append([randint(-10, 10), randint(-10, 10)])
             self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
         else:  # if parent
@@ -168,8 +169,8 @@ class Dot: # individual dots that are what learn to reach the goal
         for instruction in self.instructions:
             roll = randint(0, 1000)
             if roll <= mutChance:
-                instruction[0] = randint(-1, 1)
-                instruction[1] = randint(-1, 1)
+                instruction[0] = randint(-10, 10)
+                instruction[1] = randint(-10, 10)
         # color
         # self.color[0] += randint(0,8)
         # self.color[1] += randint(0,8)
@@ -178,8 +179,8 @@ class Dot: # individual dots that are what learn to reach the goal
     def move(self, step): #updates acc based on the instructions and then position based on acc 
         print(len(self.instructions))
         print(self.instructions[step])
-        self.acc[0] += self.instructions[step][0]
-        self.acc[1] += self.instructions[step][1]
+        self.acc[0] += self.instructions[step][0] / 10
+        self.acc[1] += self.instructions[step][1] / 10
         self.pos[0] += self.acc[0] * self.moveSpeed
         self.pos[1] += self.acc[1] * self.moveSpeed
 
