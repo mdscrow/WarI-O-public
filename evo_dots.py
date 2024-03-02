@@ -93,6 +93,7 @@ class Environment: #one created for every generation, simulates them and evaluat
 
     def runDots(self): #runs through every dot and makes them move and check if theyre dead
         for step in range(self.populator.getNumInstructions()):
+            print(f'{step} / {self.populator.getNumInstructions()}')
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
@@ -102,7 +103,7 @@ class Environment: #one created for every generation, simulates them and evaluat
                     numDead += 1
                 if numDead >= len(self.currentDots):
                     self.end()
-            self.visualUpdates()
+                self.visualUpdates()
 
     def end(self):
         for dot in self.currentDots:
@@ -177,8 +178,7 @@ class Dot: # individual dots that are what learn to reach the goal
         # self.color[2] += randint(0,8)
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
-        print(len(self.instructions))
-        print(self.instructions[step])
+        print(step)
         self.acc[0] += self.instructions[step][0] / 10
         self.acc[1] += self.instructions[step][1] / 10
         self.pos[0] += self.acc[0] * self.moveSpeed
@@ -186,10 +186,10 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def checkForDeath(self, goalPos, goalRad,step): #checks for conditions meaning that this cell is dead
         # boundary
-        if 0 < self.pos[0] or self.pos[0] > self.constants.SCREEN_WIDTH:
+        if 0 > self.pos[0] or self.pos[0] > self.constants.SCREEN_WIDTH:
             self.isDead = True
             self.wonGame = False
-        if 0 < self.pos[1] or self.pos[1] > self.constants.SCREEN_HEIGHT:
+        if 0 > self.pos[1] or self.pos[1] > self.constants.SCREEN_HEIGHT:
             self.isDead = True
             self.wonGame = False
         # goal
