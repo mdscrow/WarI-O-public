@@ -30,7 +30,7 @@ class Populator: #creates the new dots and launches the environments,
         if self.eden:
             for dot in range(self.numDots):
                 self.CurrentDots.append(Dot(0,self.numInstructions))
-                self.eden = False
+            self.eden = False
         else:
             for dot in range(self.numDots):
                 self.reproduceDot(self)
@@ -138,7 +138,7 @@ class Environment: #one created for every generation, simulates them and evaluat
 
 
 class Dot: # individual dots that are what learn to reach the goal
-    def __init__(self, parent, numInstructions=0):
+    def __init__(self, parent, numInstructions):
         self.constants = Constants()
         self.eval = 0
         self.wonStep = 0
@@ -150,6 +150,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.color = (0, 0, 0)
         self.isDead = False
         self.wonGame = False
+        self.inheret()
 
     def inheret(self): #creates the base instructions for the dot
         if self.parent == 0:  # if no parent
@@ -174,6 +175,7 @@ class Dot: # individual dots that are what learn to reach the goal
         # self.color[2] += randint(0,8)
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
+        print(len(self.instructions))
         self.acc[0] += self.instructions[step][0]
         self.acc[1] += self.instructions[step][1]
         self.pos[0] += self.acc[0]
