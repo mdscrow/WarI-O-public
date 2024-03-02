@@ -163,7 +163,7 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def mutate(self, mutChance): #tweaks the instructions slightly based on mutChance
         # instructions
-        for instruction in self.instructions():
+        for instruction in self.instructions:
             roll = randint(0, 1000)
             if roll <= mutChance:
                 instruction[0] = randint(-1, 1)
