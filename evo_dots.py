@@ -15,8 +15,8 @@ class Populator: #creates the new dots and launches the environments,
     def __init__(self) -> None:
         self.constants = Constants()
         self.generation = 0
-        self.maxGoalScore = 1000 #temp values
-        self.goalPos = [0,0] #
+        self.maxGoalScore = 250 #temp values
+        self.goalPos = [125,125] #
         self.goalRad = 5 #
         self.PrevDots = []
         self.CurrentDots = []
@@ -99,12 +99,12 @@ class Environment: #one created for every generation, simulates them and evaluat
                     numDead += 1
                     dot.move(step)
                     dot.checkForDeath(self.goalPos,self.goalRad,step)
-                if numDead >= len(self.currentDots()):
+                if numDead >= len(self.currentDots):
                     self.end()
             self.visualUpdates()
 
     def end(self):
-        for dot in self.currentDots():
+        for dot in self.currentDots:
             evalue = self.evaluate(dot)
             dot.setEval(evalue)
             self.totalEval += evalue
@@ -143,7 +143,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.eval = 0
         self.wonStep = 0
         self.instructions = []
-        self.pos = [0,245] #temp values
+        self.pos = [125,245] #temp values
         self.acc = [0,0]
         self.numInstructions = numInstructions
         self.parent = parent
@@ -184,10 +184,10 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def checkForDeath(self, goalPos, goalRad,step): #checks for conditions meaning that this cell is dead
         # boundary
-        if 0 < self.pos(0) or self.pos(0) > self.constants.SCREEN_WIDTH:
+        if 0 < self.pos[0] or self.pos[0] > self.constants.SCREEN_WIDTH:
             self.isDead = True
             self.wonGame = False
-        if 0 < self.pos(1) or self.pos(1) > self.constants.SCREEN_HEIGHT:
+        if 0 < self.pos[1] or self.pos[1] > self.constants.SCREEN_HEIGHT:
             self.isDead = True
             self.wonGame = False
         # goal
