@@ -104,7 +104,7 @@ class Environment: #one created for every generation, simulates them and evaluat
                 if numDead >= len(self.currentDots):
                     self.end()
                     return
-                self.visualUpdates()
+            self.visualUpdates()
 
     def end(self):
         for dot in self.currentDots:
