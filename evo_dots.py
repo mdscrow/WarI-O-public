@@ -19,11 +19,9 @@ class Populator: #creates the new dots and launches the environments,
         self.goalRad = 5 #
         self.PrevDots = []
         self.CurrentDots = []
-        self.numDots = 0
-        self.numInstructions = 0
-        self.mutChance = 0
-        self.totalPerf = 0
-        self.individualPerfs = []
+        self.numDots = 100 #
+        self.numInstructions = 400 #
+        self.mutChance = 0.05 #
         self.eden = True  # first generation?
 
     def createNewBatch(self, eden):
@@ -225,9 +223,5 @@ class Dot: # individual dots that are what learn to reach the goal
 
 if __name__ == '__main__': #runs if this file is run
 
-    e = Environment()
-    e.pygameSetup()
-    pygame.display.flip()
-    while True:
-        e.pygameUpdates()
+    p = Populator()
 
