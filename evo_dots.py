@@ -143,8 +143,8 @@ class Dot: # individual dots that are what learn to reach the goal
         self.eval = 0
         self.wonStep = 0
         self.instructions = []
-        self.pos = []
-        self.acc = []
+        self.pos = [0,245] #temp values
+        self.acc = [0,0]
         self.numInstructions = numInstructions
         self.parent = parent
         self.color = (0, 0, 0)
@@ -176,6 +176,7 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
         print(len(self.instructions))
+        print(self.instructions[step])
         self.acc[0] += self.instructions[step][0]
         self.acc[1] += self.instructions[step][1]
         self.pos[0] += self.acc[0]
