@@ -15,7 +15,7 @@ class Populator: #creates the new dots and launches the environments,
     def __init__(self) -> None:
         self.constants = Constants()
         self.generation = 0
-        self.maxGoalScore = 125 #temp values
+        self.maxGoalScore = 175 #temp values
         self.goalPos = [125,125] #
         self.goalRad = 5 #
         self.PrevDots = []
@@ -119,11 +119,12 @@ class Environment: #one created for every generation, simulates them and evaluat
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 100 #victory bonus
+            evaluationScore += 300 #victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
-        # turns before win
+        if not dot.getIsDead():
+            evaluationScore += 30 #survival bonus
         if evaluationScore > 0:
             return int(evaluationScore)
         else:
@@ -157,7 +158,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.color = (0, 0, 0)
         self.isDead = False
         self.wonGame = False
-        self.moveSpeed = 1 #
+        self.moveSpeed = 1.5 #
         self.inheret()
 
     def inheret(self): #creates the base instructions for the dot
