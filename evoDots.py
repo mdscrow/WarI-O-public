@@ -3,6 +3,7 @@ from math import sqrt
 import pygame
 
 
+
 class Populator: #creates the new dots and launches the environments
     def __init__(self) -> None:
         self.PrevDots = []
@@ -106,7 +107,6 @@ class Dot: # individual dots that are what learn to reach the goal
         self.wonGame = False
 
     def inheret(self): #creates the base instructions for the dot
-
         if self.parent == 0:  # if no parent
             for instruction in range(self.numInstructions):
                 self.instructions.append([randint(-1, 1), randint(-1, 1)])
@@ -135,7 +135,9 @@ class Dot: # individual dots that are what learn to reach the goal
         self.pos[1] += self.acc[1]
 
     def checkForDeath(self): #checks for conditions meaning that this cell is dead
-        pass
+        #position
+        if 0 < self.pos(0) or self.pos(0) > 250:
+            pass
 #----------------Getters and Setters from here----------------#
     def getPos(self):
         return self.pos
@@ -158,9 +160,13 @@ class Dot: # individual dots that are what learn to reach the goal
     def setEval(self, val):
         self.eval = val
 
+if __name__ == '__main__': #runs if this file is run
 
-e = Environment()
-e.pygameSetup()
-pygame.display.flip()
-while True:
-    e.pygameUpdates()
+    SCREEN_HEIGHT = 250
+    SCREEN_WIDTH = 250
+
+    e = Environment()
+    e.pygameSetup()
+    pygame.display.flip()
+    while True:
+        e.pygameUpdates()
