@@ -119,7 +119,7 @@ class Environment: #one created for every generation, simulates them and evaluat
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 1000 #victory bonus
+            evaluationScore += 100 #victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
