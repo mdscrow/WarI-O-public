@@ -26,7 +26,6 @@ class Populator: #creates the new dots and launches the environments,
         self.eden = True  # first generation?
 
     def createNewBatch(self, eden):
-        self.PrevDots = self.CurrentDots
         self.CurrentDots = []
         if eden:
             for dot in range(self.numDots):
@@ -51,6 +50,8 @@ class Populator: #creates the new dots and launches the environments,
         input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")
+        self.totalEval = environment.getTotalEval()
+        self.PrevDots = environment.getDots()
         
 
 class Environment: #one created for every generation, simulates them and evaluates them
