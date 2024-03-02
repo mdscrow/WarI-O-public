@@ -3,7 +3,7 @@ from math import sqrt
 import pygame
 
 
-class Populator:
+class Populator: #creates the new dots and launches the environments
     def __init__(self) -> None:
         self.PrevDots = []
         self.CurrentDots = []
@@ -33,7 +33,7 @@ class Populator:
         return self.numInstructions
 
 
-class Environment:
+class Environment: #one created for every generation, simulates them and evaluates them
     def __init__(self, populator, maxGoalProximity):
         self.maxGoalProximity = maxGoalProximity
         self.populator = populator
@@ -41,32 +41,33 @@ class Environment:
         self.goalPos = []
         self.goalRad = 0
 
-    def pygameSetup(self):
+    def pygameSetup(self): # creates the screen
         self.screen = pygame.display.set_mode((250, 250))
         self.screen.fill((255, 255, 255))
 
-    def drawDots(self):
+    def drawDots(self): #draws each dot in its color and position, currently using radius of 3
         for dot in self.currentDots:
             pygame.draw.circle(self.screen, dot.getColor(),
                                dot.getPos(), 3)
 
-    def drawGoal(self):
-        pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos)
+    def drawGoal(self): #draws the goal
+        pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos, self.goalRad)
 
-    def pygameUpdates(self):
+    def pygameUpdates(self): #just handles pygame.flip and pygame events for now
         self.drawDots()
         pygame.display.flip()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
 
-    def runDots(self):
+    def runDots(self): #runs through every dot and makes them move and check if theyre dead
         for step in range(self.populator.getNumInstructions()):
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
                     numDead += 1
                     dot.move(step)
+                    dot.checkForDeath()
                 if numDead >= len(self.currentDots()):
                     self.end()
             self.drawDots()
@@ -75,7 +76,7 @@ class Environment:
         for dot in self.currentDots():
             dot.setEval(self.evaluate(dot))
 
-    def evaluate(self, dot):
+    def evaluate(self, dot): #calculates an eval score for the dot passed in
         # goal proximity
         evaluationScore = 0
         if dot.hasWon():
@@ -91,7 +92,7 @@ class Environment:
         return evaluationScore
 
 
-class Dot:
+class Dot: # individual dots that are what learn to reach the goal
     def __init__(self, parent, numInstructions=0):
         self.eval = 0
         self.wonStep = 0
@@ -104,7 +105,7 @@ class Dot:
         self.isDead = False
         self.wonGame = False
 
-    def inheret(self):
+    def inheret(self): #creates the base instructions for the dot
 
         if self.parent == 0:  # if no parent
             for instruction in range(self.numInstructions):
@@ -115,7 +116,7 @@ class Dot:
             self.instructions = self.parent.getInstructions()
             self.color = self.parent.getColor()
 
-    def mutate(self, mutChance):
+    def mutate(self, mutChance): #tweaks the instructions slightly based on mutChance
         # instructions
         for instruction in self.instructions():
             roll = randint(0, 1000)
@@ -127,15 +128,15 @@ class Dot:
         self.color[1] += randint(8)
         self.color[2] += randint(8)
 
-    def move(self, step):
+    def move(self, step): #updates acc based on the instructions and then position based on acc 
         self.acc[0] += self.instructions[step][0]
         self.acc[1] += self.instructions[step][1]
         self.pos[0] += self.acc[0]
         self.pos[1] += self.acc[1]
 
-    def checkForDeath(self):
+    def checkForDeath(self): #checks for conditions meaning that this cell is dead
         pass
-
+#----------------Getters and Setters from here----------------#
     def getPos(self):
         return self.pos
 
