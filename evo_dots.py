@@ -150,6 +150,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.color = (0, 0, 0)
         self.isDead = False
         self.wonGame = False
+        self.moveSpeed = 10 #
         self.inheret()
 
     def inheret(self): #creates the base instructions for the dot
@@ -179,8 +180,8 @@ class Dot: # individual dots that are what learn to reach the goal
         print(self.instructions[step])
         self.acc[0] += self.instructions[step][0]
         self.acc[1] += self.instructions[step][1]
-        self.pos[0] += self.acc[0]
-        self.pos[1] += self.acc[1]
+        self.pos[0] += self.acc[0] * self.moveSpeed
+        self.pos[1] += self.acc[1] * self.moveSpeed
 
     def checkForDeath(self, goalPos, goalRad,step): #checks for conditions meaning that this cell is dead
         # boundary
