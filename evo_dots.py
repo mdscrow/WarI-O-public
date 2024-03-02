@@ -169,9 +169,9 @@ class Dot: # individual dots that are what learn to reach the goal
                 instruction[0] = randint(-1, 1)
                 instruction[1] = randint(-1, 1)
         # color
-        self.color[0] += randint(0,8)
-        self.color[1] += randint(0,8)
-        self.color[2] += randint(0,8)
+        # self.color[0] += randint(0,8)
+        # self.color[1] += randint(0,8)
+        # self.color[2] += randint(0,8)
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
         self.acc[0] += self.instructions[step][0]
