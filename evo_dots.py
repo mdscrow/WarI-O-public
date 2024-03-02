@@ -25,9 +25,9 @@ class Populator: #creates the new dots and launches the environments,
         self.mutChance = 0.05 #
         self.eden = True  # first generation?
 
-    def createNewBatch(self, eden):
+    def createNewBatch(self):
         self.CurrentDots = []
-        if eden:
+        if self.eden:
             for dot in range(self.numDots):
                 self.CurrentDots.append(Dot(0,self.numInstructions))
                 self.eden = False
@@ -59,8 +59,7 @@ class Populator: #creates the new dots and launches the environments,
         self.totalEval = environment.getTotalEval()
         self.PrevDots = environment.getDots()
         self.generation += 1
-        print(f'Current Generation: {self.generation}\n 
-              Average Evaluation Score: {self.totalEval/self.numDots}')
+        print(f'Current Generation: {self.generation}\n Average Evaluation Score: {self.totalEval/self.numDots}')
         
 
 class Environment: #one created for every generation, simulates them and evaluates them
@@ -228,4 +227,6 @@ class Dot: # individual dots that are what learn to reach the goal
 if __name__ == '__main__': #runs if this file is run
 
     p = Populator()
-
+    p.createNewBatch()
+    p.mutateBatch()
+    p.runNewEnvironment()
