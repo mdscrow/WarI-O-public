@@ -13,6 +13,9 @@ class Constants: #contains constants
 
 class Populator: #creates the new dots and launches the environments, 
     def __init__(self) -> None:
+        self.maxGoalScore = 1000 #temp values
+        self.goalPos = [0,0] #
+        self.goalRad = 5 #
         self.PrevDots = []
         self.CurrentDots = []
         self.numDots = 0
@@ -31,7 +34,10 @@ class Populator: #creates the new dots and launches the environments,
                 self.eden = False
         else:
             for dot in range(self.numDots):
-                self.CurrentDots.append()  # still need more data for this unfinished for now
+                self.reproduceDots(self)
+
+    def reproduceDots(self):
+        pass
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
@@ -41,20 +47,21 @@ class Populator: #creates the new dots and launches the environments,
         return self.numInstructions
 
     def runNewEnvironment(self):
-        environment = Environment()
+        environment = Environment(self,self.CurrentDots, self.goalPos,self.goalRad, self.maxGoalScore)
         input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")
 
 class Environment: #one created for every generation, simulates them and evaluates them
-    def __init__(self, populator, maxGoalProximity):
+    def __init__(self, populator,currentDots,goalPos,goalRad,maxGoalProximity):
+        self.totalEval = 0
         self.clock = pygame.time.Clock()
         self.constants = Constants()
         self.maxGoalProximity = maxGoalProximity
         self.populator = populator
-        self.currentDots = []
-        self.goalPos = []
-        self.goalRad = 0
+        self.currentDots = currentDots
+        self.goalPos = goalPos
+        self.goalRad = goalRad
 
     def pygameSetup(self): # creates the screen
         self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
@@ -90,6 +97,7 @@ class Environment: #one created for every generation, simulates them and evaluat
     def end(self):
         for dot in self.currentDots():
             dot.setEval(self.evaluate(dot))
+            self.totalEval += dot.getEval()
 
     def evaluate(self, dot): #calculates an eval score for the dot passed in
         # goal proximity
@@ -188,6 +196,9 @@ class Dot: # individual dots that are what learn to reach the goal
     def getIsDead(self):
         return self.isDead
 
+    def getEval(self):
+        return self.eval
+    
     def setEval(self, val):
         self.eval = val
 
