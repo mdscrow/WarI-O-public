@@ -13,6 +13,7 @@ class Constants: #contains constants
 
 class Populator: #creates the new dots and launches the environments, 
     def __init__(self) -> None:
+        self.constants = Constants()
         self.maxGoalScore = 1000 #temp values
         self.goalPos = [0,0] #
         self.goalRad = 5 #
@@ -29,14 +30,20 @@ class Populator: #creates the new dots and launches the environments,
         self.CurrentDots = []
         if eden:
             for dot in range(self.numDots):
-                self.CurrentDots.append(Dot(0,[self.SCREEN_WIDTH,self.SCREEN_HEIGHT],self. self.numInstructions))
+                self.CurrentDots.append(Dot(0,self.numInstructions))
                 self.eden = False
         else:
             for dot in range(self.numDots):
-                self.reproduceDots(self)
+                self.reproduceDot(self)
 
-    def reproduceDots(self):
-        pass
+    def reproduceDot(self):
+        roll = randint(0,self.totalEval)
+        for parent in self.PrevDots:
+            if parent.getEval() >= roll:
+                return Dot(parent,self.numInstructions)
+            else:
+                roll -= parent.getEval()
+        
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
