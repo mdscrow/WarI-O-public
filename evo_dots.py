@@ -237,4 +237,5 @@ if __name__ == '__main__': #runs if this file is run
         p.createNewBatch()
         p.mutateBatch()
         p.runNewEnvironment()
+        input("enter to continue...")
 
