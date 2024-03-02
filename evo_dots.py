@@ -15,14 +15,14 @@ class Populator: #creates the new dots and launches the environments,
     def __init__(self) -> None:
         self.constants = Constants()
         self.generation = 0
-        self.maxGoalScore = 250 #temp values
+        self.maxGoalScore = 125 #temp values
         self.goalPos = [125,125] #
         self.goalRad = 5 #
         self.PrevDots = []
         self.CurrentDots = []
-        self.numDots = 100 #
-        self.numInstructions = 50 #
-        self.mutChance = 0.12 #
+        self.numDots = 10 #
+        self.numInstructions = 60 #
+        self.mutChance = 0.01 #
         self.eden = True  # first generation?
         self.pygameSetup()
 
@@ -124,9 +124,10 @@ class Environment: #one created for every generation, simulates them and evaluat
             goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
         # turns before win
-        if dot.hasWon():
-            evaluationScore -= dot.getTurnsBeforeWon() 
-        return int(evaluationScore)
+        if evaluationScore > 0:
+            return int(evaluationScore)
+        else:
+            return 0
     
     def visualUpdates(self):
         self.checkEvents()
@@ -156,7 +157,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.color = (0, 0, 0)
         self.isDead = False
         self.wonGame = False
-        self.moveSpeed = 2 #
+        self.moveSpeed = 1 #
         self.inheret()
 
     def inheret(self): #creates the base instructions for the dot
@@ -175,7 +176,7 @@ class Dot: # individual dots that are what learn to reach the goal
             roll = randint(0, 1000)
             if roll <= mutChance:
                 instruction[0] += randint(-2,2)
-                instruction[1] = randint(-2,2)
+                instruction[1] += randint(-2,2)
         #color
         self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
