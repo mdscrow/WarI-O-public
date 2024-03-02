@@ -84,15 +84,13 @@ class Environment: #one created for every generation, simulates them and evaluat
     def drawGoal(self): #draws the goal
         pygame.draw.circle(self.screen, (0, 0, 0), self.goalPos, self.goalRad)
 
-    def pygameUpdates(self): #just handles pygame.flip and pygame events for now
-        pygame.display.flip()
+    def checkEvents(self): #just handles pygame events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
 
     def runDots(self): #runs through every dot and makes them move and check if theyre dead
         for step in range(self.populator.getNumInstructions()):
-            self.clock.tick(60)
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
@@ -101,7 +99,7 @@ class Environment: #one created for every generation, simulates them and evaluat
                     dot.checkForDeath(self.goalPos,self.goalRad)
                 if numDead >= len(self.currentDots()):
                     self.end()
-            self.drawDots()
+            self.visualUpdates()
 
     def end(self):
         for dot in self.currentDots():
@@ -122,8 +120,13 @@ class Environment: #one created for every generation, simulates them and evaluat
             evaluationScore -= dot.getTurnsBeforeWon()
         return evaluationScore
     
-    def environmentHandler(self):
-        self.runDots()
+    def visualUpdates(self):
+        self.checkEvents()
+        self.screen.fill((255,255,255))
+        self.drawGoal()
+        self.drawDots()
+        pygame.display.flip()
+        self.clock.tick(60)
 
     def getDots(self):
         return self.currentDots
@@ -164,9 +167,9 @@ class Dot: # individual dots that are what learn to reach the goal
                 instruction[0] = randint(-1, 1)
                 instruction[1] = randint(-1, 1)
         # color
-        self.color[0] += randint(8)
-        self.color[1] += randint(8)
-        self.color[2] += randint(8)
+        self.color[0] += randint(0,8)
+        self.color[1] += randint(0,8)
+        self.color[2] += randint(0,8)
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
         self.acc[0] += self.instructions[step][0]
@@ -225,3 +228,4 @@ if __name__ == '__main__': #runs if this file is run
     pygame.display.flip()
     while True:
         e.pygameUpdates()
+
