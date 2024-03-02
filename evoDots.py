@@ -146,7 +146,12 @@ class Dot: # individual dots that are what learn to reach the goal
     def checkForDeath(self): #checks for conditions meaning that this cell is dead
         #position
         if 0 < self.pos(0) or self.pos(0) > self.constants.SCREEN_WIDTH:
-            pass
+            self.isDead = True
+            self.wonGame = False
+        if 0 < self.pos(1) or self.pos(1) > self.constants.SCREEN_HEIGHT:
+            self.isDead = True
+            self.wonGame = False
+        
 #----------------Getters and Setters from here----------------#
     def getPos(self):
         return self.pos
