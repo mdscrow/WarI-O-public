@@ -33,7 +33,7 @@ class Populator: #creates the new dots and launches the environments,
             self.eden = False
         else:
             for dot in range(self.numDots):
-                self.reproduceDot(self)
+                self.reproduceDot()
 
     def reproduceDot(self):
         roll = randint(0,self.totalEval)
@@ -230,8 +230,13 @@ class Dot: # individual dots that are what learn to reach the goal
         self.eval = val
 
 if __name__ == '__main__': #runs if this file is run
-
+    running = True
     p = Populator()
-    p.createNewBatch()
-    p.mutateBatch()
-    p.runNewEnvironment()
+    while running:
+        p.createNewBatch()
+        p.mutateBatch()
+        p.runNewEnvironment()
+        a = input("generation finished, enter 'quit' to quit or enter to run the next gen... ")
+        if a == 'quit':
+            running = False
+
