@@ -71,6 +71,7 @@ class Environment: #one created for every generation, simulates them and evaluat
         self.currentDots = currentDots
         self.goalPos = goalPos
         self.goalRad = goalRad
+        self.pygameSetup()
 
     def pygameSetup(self): # creates the screen
         self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
