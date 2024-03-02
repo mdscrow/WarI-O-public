@@ -96,7 +96,7 @@ class Environment: #one created for every generation, simulates them and evaluat
                 if not dot.getIsDead():
                     numDead += 1
                     dot.move(step)
-                    dot.checkForDeath(self.goalPos,self.goalRad)
+                    dot.checkForDeath(self.goalPos,self.goalRad,step)
                 if numDead >= len(self.currentDots()):
                     self.end()
             self.visualUpdates()
@@ -177,7 +177,7 @@ class Dot: # individual dots that are what learn to reach the goal
         self.pos[0] += self.acc[0]
         self.pos[1] += self.acc[1]
 
-    def checkForDeath(self, goalPos, goalRad): #checks for conditions meaning that this cell is dead
+    def checkForDeath(self, goalPos, goalRad,step): #checks for conditions meaning that this cell is dead
         # boundary
         if 0 < self.pos(0) or self.pos(0) > self.constants.SCREEN_WIDTH:
             self.isDead = True
@@ -189,6 +189,7 @@ class Dot: # individual dots that are what learn to reach the goal
         if self.getScalarDistance(self.pos,goalPos) <= goalRad:
             self.isDead = True
             self.wonGame = True
+            self.wonStep = step
         
     def getScalarDistance(self,a,b): #returns the scalar distance between 2 sets of coordinates
         distX = a[0]-b[0]
