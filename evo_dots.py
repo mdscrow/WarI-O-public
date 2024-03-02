@@ -103,6 +103,7 @@ class Environment: #one created for every generation, simulates them and evaluat
                     numDead += 1
                 if numDead >= len(self.currentDots):
                     self.end()
+                    return
                 self.visualUpdates()
 
     def end(self):
@@ -178,7 +179,6 @@ class Dot: # individual dots that are what learn to reach the goal
         # self.color[2] += randint(0,8)
 
     def move(self, step): #updates acc based on the instructions and then position based on acc 
-        print(step)
         self.acc[0] += self.instructions[step][0] / 10
         self.acc[1] += self.instructions[step][1] / 10
         self.pos[0] += self.acc[0] * self.moveSpeed
