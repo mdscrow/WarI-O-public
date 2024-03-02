@@ -14,6 +14,7 @@ class Constants: #contains constants
 class Populator: #creates the new dots and launches the environments, 
     def __init__(self) -> None:
         self.constants = Constants()
+        self.generation = 0
         self.maxGoalScore = 1000 #temp values
         self.goalPos = [0,0] #
         self.goalRad = 5 #
@@ -57,6 +58,9 @@ class Populator: #creates the new dots and launches the environments,
         print("Environment Finished")
         self.totalEval = environment.getTotalEval()
         self.PrevDots = environment.getDots()
+        self.generation += 1
+        print(f'Current Generation: {self.generation}\n 
+              Average Evaluation Score: {self.totalEval/self.numDots}')
         
 
 class Environment: #one created for every generation, simulates them and evaluates them
