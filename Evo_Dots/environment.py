@@ -47,6 +47,7 @@ class Environment:  # one created for every generation, simulates them and evalu
 
     def evaluate(self, dot):  # calculates an eval score for the dot passed in
         evaluationScore = 0
+
         if dot.hasWon():
             goalDistance = 0
             evaluationScore += GOAL_BONUS  # victory bonus
@@ -54,12 +55,14 @@ class Environment:  # one created for every generation, simulates them and evalu
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(), GOAL_POSITION)
         evaluationScore += GOAL_PROXIMITY_MAX - goalDistance
+
         if not dot.getIsDead():
             evaluationScore += SURVIVAL_BONUS  # survival bonus
-        if evaluationScore > 0:
+
+        if evaluationScore > 0:  # fixes too low evaluation scores and float scores not working
             return int(evaluationScore)
         else:
-            return 0
+            return 1
 
     def visualUpdates(self):
         self.checkEvents()
