@@ -16,12 +16,12 @@ class Populator:  # creates the new dots and launches the environments,
         self.generation = 0
         self.maxGoalScore = 175  # temp values
         self.goalPos = [75, 125]
-        self.goalRad = 5
+        self.goalRad = 10
         self.PrevDots = []
         self.CurrentDots = []
         self.numDots = 100
         self.numInstructions = 100
-        self.mutChance = 0.25
+        self.mutChance = 0.1
         self.eden = True  # first generation?
         self.pygameSetup()
 
@@ -45,6 +45,7 @@ class Populator:  # creates the new dots and launches the environments,
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
+            print(f'Mutating {dot}')
             dot.mutate(self.mutChance)
 
     def getNumInstructions(self):
@@ -120,7 +121,7 @@ class Environment:  # one created for every generation, simulates them and evalu
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 1000  # victory bonus
+            evaluationScore += 10000  # victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(), self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
@@ -174,13 +175,15 @@ class Dot:  # individual dots that are what learn to reach the goal
 
     def mutate(self, mutChance):  # tweaks the instructions slightly based on mutChance
         # instructions
-        for instruction in range(len(self.instructions)):
+        newInstructions = []
+        for instruction in self.instructions:
             roll = randint(0, 1000)
             if roll <= mutChance*1000:
-                self.instructions[instruction][0] = randint(-1, 1)
-                self.instructions[instruction][1] = randint(-1, 1)
+                instruction = [randint(-1, 1), randint(-1, 1)]
+            newInstructions.append(instruction)
+        self.instructions = newInstructions.copy()
         # color
-        self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
+        # self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
     def move(self, step):  # updates acc based on the instructions and then position based on acc
         self.acc[0] += self.instructions[step][0]
