@@ -35,9 +35,6 @@ class Populator:  # creates the new dots and launches the environments,
         for dot in self.CurrentDots:
             dot.mutate()
 
-    def getNumInstructions(self):
-        return NUM_INSTRUCTIONS
-
     def pygameSetup(self):  # creates the screen
         self.screen = pygame.display.set_mode(
             (SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -45,7 +42,7 @@ class Populator:  # creates the new dots and launches the environments,
 
     def runNewEnvironment(self):
         environment = Environment(
-            self, self.CurrentDots, GOAL_POSITION, GOAL_RADIUS, GOAL_PROXIMITY_MAX)
+            self.screen, self.CurrentDots)
         # input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")

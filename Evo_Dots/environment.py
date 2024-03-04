@@ -3,23 +3,20 @@ from constants import *
 
 
 class Environment:  # one created for every generation, simulates them and evaluates them
-    def __init__(self, populator, currentDots, goalPos, goalRad, maxGoalProximity):
+    def __init__(self, screen, currentDots):
         self.totalEval = 0
         self.clock = pygame.time.Clock()
-        self.maxGoalProximity = maxGoalProximity
-        self.populator = populator
+        self.screen = screen
         self.currentDots = currentDots
-        self.goalPos = goalPos
-        self.goalRad = goalRad
 
     def drawDots(self):  # draws each dot in its color and position, currently using radius of 3
         for dot in self.currentDots:
-            pygame.draw.circle(self.populator.screen, dot.getColor(),
-                               dot.getPos(), 3)
+            pygame.draw.circle(self.screen, dot.getColor(),
+                               dot.getPos(), DOT_RADIUS)
 
     def drawGoal(self):  # draws the goal
-        pygame.draw.circle(self.populator.screen, (0, 0, 0),
-                           self.goalPos, self.goalRad)
+        pygame.draw.circle(self.screen, (0, 0, 0),
+                           GOAL_POSITION, GOAL_RADIUS)
 
     def checkEvents(self):  # just handles pygame events
         for event in pygame.event.get():
@@ -27,13 +24,13 @@ class Environment:  # one created for every generation, simulates them and evalu
                 pygame.quit()
 
     def runDots(self):  # runs through every dot and makes them move and check if theyre dead
-        for step in range(self.populator.getNumInstructions()):
-            print(f'{step} / {self.populator.getNumInstructions()}')
+        for step in range(NUM_INSTRUCTIONS):
+            print(f'{step} / {NUM_INSTRUCTIONS}')
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
                     dot.move(step)
-                    dot.checkForDeath(self.goalPos, self.goalRad, step)
+                    dot.checkForDeath(GOAL_POSITION, GOAL_RADIUS, step)
                 else:
                     numDead += 1
                 if numDead >= len(self.currentDots):
@@ -55,8 +52,8 @@ class Environment:  # one created for every generation, simulates them and evalu
             goalDistance = 0
             evaluationScore += 10000  # victory bonus
         else:
-            goalDistance = dot.getScalarDistance(dot.getPos(), self.goalPos)
-        evaluationScore += self.maxGoalProximity - goalDistance
+            goalDistance = dot.getScalarDistance(dot.getPos(), GOAL_POSITION)
+        evaluationScore += GOAL_PROXIMITY_MAX - goalDistance
         if not dot.getIsDead():
             evaluationScore += 200  # survival bonus
         if evaluationScore > 0:
@@ -66,7 +63,7 @@ class Environment:  # one created for every generation, simulates them and evalu
 
     def visualUpdates(self):
         self.checkEvents()
-        self.populator.screen.fill((255, 255, 255))
+        self.screen.fill((255, 255, 255))
         self.drawGoal()
         self.drawDots()
         pygame.display.flip()
