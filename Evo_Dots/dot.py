@@ -1,4 +1,3 @@
-import pygame
 from constants import *
 from random import randint
 from math import sqrt
