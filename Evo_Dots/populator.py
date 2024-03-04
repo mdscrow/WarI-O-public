@@ -17,7 +17,7 @@ class Populator:  # creates the new dots and launches the environments,
         self.CurrentDots = []
         if self.eden:
             for dot in range(NUM_DOTS):
-                self.CurrentDots.append(Dot(0, NUM_INSTRUCTIONS))
+                self.CurrentDots.append(Dot(0))
             self.eden = False
         else:
             for dot in range(NUM_DOTS):
@@ -27,14 +27,13 @@ class Populator:  # creates the new dots and launches the environments,
         roll = randint(0, self.totalEval)
         for parent in self.PrevDots:
             if parent.getEval() >= roll:
-                return Dot(parent, NUM_INSTRUCTIONS)
+                return Dot(parent)
             else:
                 roll -= parent.getEval()
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
-            print(f'Mutating {dot}')
-            dot.mutate(MUTATION_CHANCE)
+            dot.mutate()
 
     def getNumInstructions(self):
         return NUM_INSTRUCTIONS
