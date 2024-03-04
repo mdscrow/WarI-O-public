@@ -46,11 +46,11 @@ class Environment:  # one created for every generation, simulates them and evalu
             self.totalEval += evalue
 
     def evaluate(self, dot):  # calculates an eval score for the dot passed in
-        # goal proximity
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
             evaluationScore += GOAL_BONUS  # victory bonus
+            evaluationScore -= dot.getStepAtWin() * TURN_DEDUCTION  # penalty per move
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(), GOAL_POSITION)
         evaluationScore += GOAL_PROXIMITY_MAX - goalDistance

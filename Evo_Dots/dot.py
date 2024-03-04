@@ -5,6 +5,7 @@ from math import sqrt
 
 class Dot:  # individual dots that are what learn to reach the goal
     def __init__(self, parent):
+        self.stepAtWin = 0
         self.eval = 0
         self.instructions = []
         self.pos = DOT_START_POINT.copy()
@@ -54,6 +55,7 @@ class Dot:  # individual dots that are what learn to reach the goal
             self.wonGame = False
         # goal
         if self.getScalarDistance(self.pos, goalPos) <= goalRad:
+            self.stepAtWin = step
             self.isDead = True
             self.wonGame = True
 
@@ -82,6 +84,9 @@ class Dot:  # individual dots that are what learn to reach the goal
 
     def getEval(self):
         return self.eval
+
+    def getStepAtWin(self):
+        return self.stepAtWin
 
     def setEval(self, val):
         self.eval = val
