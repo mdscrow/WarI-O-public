@@ -12,4 +12,4 @@ MUTATION_CHANCE = 0.1
 DOT_START_POINT = [125, 200]
 DOT_SPEED = 1
 # visual
-DOT_RADIUS = 3  # does not affect anything but visuals
+DOT_RADIUS = 3
