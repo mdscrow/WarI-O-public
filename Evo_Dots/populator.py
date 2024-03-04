@@ -38,7 +38,7 @@ class Populator:  # creates the new dots and launches the environments,
     def pygameSetup(self):  # creates the screen
         self.screen = pygame.display.set_mode(
             (SCREEN_WIDTH, SCREEN_HEIGHT))
-        self.screen.fill((255, 255, 255))
+        self.screen.fill(BACKGROUND_COLOR)
 
     def runNewEnvironment(self):
         environment = Environment(

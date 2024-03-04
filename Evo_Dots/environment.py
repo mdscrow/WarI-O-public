@@ -15,7 +15,7 @@ class Environment:  # one created for every generation, simulates them and evalu
                                dot.getPos(), DOT_RADIUS)
 
     def drawGoal(self):  # draws the goal
-        pygame.draw.circle(self.screen, (0, 0, 0),
+        pygame.draw.circle(self.screen, GOAL_COLOR,
                            GOAL_POSITION, GOAL_RADIUS)
 
     def checkEvents(self):  # just handles pygame events
@@ -63,7 +63,7 @@ class Environment:  # one created for every generation, simulates them and evalu
 
     def visualUpdates(self):
         self.checkEvents()
-        self.screen.fill((255, 255, 255))
+        self.screen.fill(BACKGROUND_COLOR)
         self.drawGoal()
         self.drawDots()
         pygame.display.flip()
