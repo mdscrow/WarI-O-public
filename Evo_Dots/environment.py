@@ -50,12 +50,12 @@ class Environment:  # one created for every generation, simulates them and evalu
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 10000  # victory bonus
+            evaluationScore += GOAL_BONUS  # victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(), GOAL_POSITION)
         evaluationScore += GOAL_PROXIMITY_MAX - goalDistance
         if not dot.getIsDead():
-            evaluationScore += 200  # survival bonus
+            evaluationScore += SURVIVAL_BONUS  # survival bonus
         if evaluationScore > 0:
             return int(evaluationScore)
         else:
