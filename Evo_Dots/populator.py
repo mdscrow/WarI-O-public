@@ -8,42 +8,36 @@ from constants import *
 class Populator:  # creates the new dots and launches the environments,
     def __init__(self) -> None:
         self.generation = 0
-        self.maxGoalScore = 175  # temp values
-        self.goalPos = [75, 125]
-        self.goalRad = 10
         self.PrevDots = []
         self.CurrentDots = []
-        self.numDots = 100
-        self.numInstructions = 100
-        self.mutChance = 0.1
         self.eden = True  # first generation?
         self.pygameSetup()
 
     def createNewBatch(self):
         self.CurrentDots = []
         if self.eden:
-            for dot in range(self.numDots):
-                self.CurrentDots.append(Dot(0, self.numInstructions))
+            for dot in range(NUM_DOTS):
+                self.CurrentDots.append(Dot(0, NUM_INSTRUCTIONS))
             self.eden = False
         else:
-            for dot in range(self.numDots):
+            for dot in range(NUM_DOTS):
                 self.CurrentDots.append(self.reproduceDot())
 
     def reproduceDot(self):
         roll = randint(0, self.totalEval)
         for parent in self.PrevDots:
             if parent.getEval() >= roll:
-                return Dot(parent, self.numInstructions)
+                return Dot(parent, NUM_INSTRUCTIONS)
             else:
                 roll -= parent.getEval()
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
             print(f'Mutating {dot}')
-            dot.mutate(self.mutChance)
+            dot.mutate(MUTATION_CHANCE)
 
     def getNumInstructions(self):
-        return self.numInstructions
+        return NUM_INSTRUCTIONS
 
     def pygameSetup(self):  # creates the screen
         self.screen = pygame.display.set_mode(
@@ -52,7 +46,7 @@ class Populator:  # creates the new dots and launches the environments,
 
     def runNewEnvironment(self):
         environment = Environment(
-            self, self.CurrentDots, self.goalPos, self.goalRad, self.maxGoalScore)
+            self, self.CurrentDots, GOAL_POSITION, GOAL_RADIUS, GOAL_PROXIMITY_MAX)
         # input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")
@@ -60,4 +54,4 @@ class Populator:  # creates the new dots and launches the environments,
         self.PrevDots = environment.getDots()
         self.generation += 1
         print(
-            f'Current Generation: {self.generation}\n Average Evaluation Score: {self.totalEval/self.numDots}')
+            f'Current Generation: {self.generation}\n Average Evaluation Score: {self.totalEval/NUM_DOTS}')
