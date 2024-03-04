@@ -15,13 +15,13 @@ class Populator:  # creates the new dots and launches the environments,
         self.constants = Constants()
         self.generation = 0
         self.maxGoalScore = 175  # temp values
-        self.goalPos = [125, 125]
+        self.goalPos = [75, 125]
         self.goalRad = 5
         self.PrevDots = []
         self.CurrentDots = []
         self.numDots = 100
-        self.numInstructions = 60
-        self.mutChance = 0.05
+        self.numInstructions = 100
+        self.mutChance = 0.25
         self.eden = True  # first generation?
         self.pygameSetup()
 
@@ -39,7 +39,6 @@ class Populator:  # creates the new dots and launches the environments,
         roll = randint(0, self.totalEval)
         for parent in self.PrevDots:
             if parent.getEval() >= roll:
-                print(self.PrevDots.index(parent))
                 return Dot(parent, self.numInstructions)
             else:
                 roll -= parent.getEval()
@@ -121,12 +120,12 @@ class Environment:  # one created for every generation, simulates them and evalu
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 300  # victory bonus
+            evaluationScore += 1000  # victory bonus
         else:
             goalDistance = dot.getScalarDistance(dot.getPos(), self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
         if not dot.getIsDead():
-            evaluationScore += 30  # survival bonus
+            evaluationScore += 200  # survival bonus
         if evaluationScore > 0:
             return int(evaluationScore)
         else:
@@ -153,7 +152,7 @@ class Dot:  # individual dots that are what learn to reach the goal
         self.eval = 0
         self.wonStep = 0
         self.instructions = []
-        self.pos = [125, 245]  # temp values
+        self.pos = [125, 200]  # temp values
         self.acc = [0, 0]
         self.numInstructions = numInstructions
         self.parent = parent
@@ -166,7 +165,7 @@ class Dot:  # individual dots that are what learn to reach the goal
     def inheret(self):  # creates the base instructions for the dot
         if self.parent == 0:  # if no parent
             for instruction in range(self.numInstructions):
-                self.instructions.append([randint(-10, 10), randint(-10, 10)])
+                self.instructions.append([randint(-1, 1), randint(-1, 1)])
             self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
         else:  # if parent
@@ -175,17 +174,17 @@ class Dot:  # individual dots that are what learn to reach the goal
 
     def mutate(self, mutChance):  # tweaks the instructions slightly based on mutChance
         # instructions
-        for instruction in self.instructions:
+        for instruction in range(len(self.instructions)):
             roll = randint(0, 1000)
             if roll <= mutChance*1000:
-                instruction[0] += randint(-2, 2)
-                instruction[1] += randint(-2, 2)
+                self.instructions[instruction][0] = randint(-1, 1)
+                self.instructions[instruction][1] = randint(-1, 1)
         # color
         self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
     def move(self, step):  # updates acc based on the instructions and then position based on acc
-        self.acc[0] += self.instructions[step][0] / 10
-        self.acc[1] += self.instructions[step][1] / 10
+        self.acc[0] += self.instructions[step][0]
+        self.acc[1] += self.instructions[step][1]
         self.pos[0] += self.acc[0] * self.moveSpeed
         self.pos[1] += self.acc[1] * self.moveSpeed
 
@@ -244,4 +243,4 @@ if __name__ == '__main__':  # runs if this file is run
         p.createNewBatch()
         p.mutateBatch()
         p.runNewEnvironment()
-        input("enter to continue...")
+        print()
