@@ -2,27 +2,26 @@ from random import randint
 from math import sqrt
 import pygame
 
-class Constants: #contains constants
+
+class Constants:  # contains constants
     SCREEN_HEIGHT = 250
     SCREEN_WIDTH = 250
 # multiple classes need these constants and this seemed like a better idea rather than
-# defining them in every class or passing them through as parameters 
-    
+# defining them in every class or passing them through as parameters
 
-        
 
-class Populator: #creates the new dots and launches the environments, 
+class Populator:  # creates the new dots and launches the environments,
     def __init__(self) -> None:
         self.constants = Constants()
         self.generation = 0
-        self.maxGoalScore = 175 #temp values
-        self.goalPos = [125,125] #
-        self.goalRad = 5 #
+        self.maxGoalScore = 175  # temp values
+        self.goalPos = [125, 125]
+        self.goalRad = 5
         self.PrevDots = []
         self.CurrentDots = []
-        self.numDots = 10 #
-        self.numInstructions = 60 #
-        self.mutChance = 0.01 #
+        self.numDots = 100
+        self.numInstructions = 60
+        self.mutChance = 0.05
         self.eden = True  # first generation?
         self.pygameSetup()
 
@@ -30,21 +29,20 @@ class Populator: #creates the new dots and launches the environments,
         self.CurrentDots = []
         if self.eden:
             for dot in range(self.numDots):
-                self.CurrentDots.append(Dot(0,self.numInstructions))
+                self.CurrentDots.append(Dot(0, self.numInstructions))
             self.eden = False
         else:
             for dot in range(self.numDots):
                 self.CurrentDots.append(self.reproduceDot())
 
     def reproduceDot(self):
-        roll = randint(0,self.totalEval)
+        roll = randint(0, self.totalEval)
         for parent in self.PrevDots:
             if parent.getEval() >= roll:
                 print(self.PrevDots.index(parent))
-                return Dot(parent,self.numInstructions)
+                return Dot(parent, self.numInstructions)
             else:
                 roll -= parent.getEval()
-        
 
     def mutateBatch(self):
         for dot in self.CurrentDots:
@@ -53,23 +51,26 @@ class Populator: #creates the new dots and launches the environments,
     def getNumInstructions(self):
         return self.numInstructions
 
-    def pygameSetup(self): # creates the screen
-        self.screen = pygame.display.set_mode((self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
+    def pygameSetup(self):  # creates the screen
+        self.screen = pygame.display.set_mode(
+            (self.constants.SCREEN_WIDTH, self.constants.SCREEN_HEIGHT))
         self.screen.fill((255, 255, 255))
 
     def runNewEnvironment(self):
-        environment = Environment(self,self.CurrentDots, self.goalPos,self.goalRad, self.maxGoalScore)
+        environment = Environment(
+            self, self.CurrentDots, self.goalPos, self.goalRad, self.maxGoalScore)
         # input("New environment starting. To continue press enter...")
         environment.runDots()
         print("Environment Finished")
         self.totalEval = environment.getTotalEval()
         self.PrevDots = environment.getDots()
         self.generation += 1
-        print(f'Current Generation: {self.generation}\n Average Evaluation Score: {self.totalEval/self.numDots}')
-        
+        print(
+            f'Current Generation: {self.generation}\n Average Evaluation Score: {self.totalEval/self.numDots}')
 
-class Environment: #one created for every generation, simulates them and evaluates them
-    def __init__(self, populator,currentDots,goalPos,goalRad,maxGoalProximity):
+
+class Environment:  # one created for every generation, simulates them and evaluates them
+    def __init__(self, populator, currentDots, goalPos, goalRad, maxGoalProximity):
         self.totalEval = 0
         self.clock = pygame.time.Clock()
         self.constants = Constants()
@@ -78,28 +79,29 @@ class Environment: #one created for every generation, simulates them and evaluat
         self.currentDots = currentDots
         self.goalPos = goalPos
         self.goalRad = goalRad
-        
-    def drawDots(self): #draws each dot in its color and position, currently using radius of 3
+
+    def drawDots(self):  # draws each dot in its color and position, currently using radius of 3
         for dot in self.currentDots:
             pygame.draw.circle(self.populator.screen, dot.getColor(),
                                dot.getPos(), 3)
 
-    def drawGoal(self): #draws the goal
-        pygame.draw.circle(self.populator.screen, (0, 0, 0), self.goalPos, self.goalRad)
+    def drawGoal(self):  # draws the goal
+        pygame.draw.circle(self.populator.screen, (0, 0, 0),
+                           self.goalPos, self.goalRad)
 
-    def checkEvents(self): #just handles pygame events
+    def checkEvents(self):  # just handles pygame events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
 
-    def runDots(self): #runs through every dot and makes them move and check if theyre dead
+    def runDots(self):  # runs through every dot and makes them move and check if theyre dead
         for step in range(self.populator.getNumInstructions()):
             print(f'{step} / {self.populator.getNumInstructions()}')
             numDead = 0
             for dot in self.currentDots:
                 if not dot.getIsDead():
                     dot.move(step)
-                    dot.checkForDeath(self.goalPos,self.goalRad,step)
+                    dot.checkForDeath(self.goalPos, self.goalRad, step)
                 else:
                     numDead += 1
                 if numDead >= len(self.currentDots):
@@ -114,25 +116,25 @@ class Environment: #one created for every generation, simulates them and evaluat
             dot.setEval(evalue)
             self.totalEval += evalue
 
-    def evaluate(self, dot): #calculates an eval score for the dot passed in
+    def evaluate(self, dot):  # calculates an eval score for the dot passed in
         # goal proximity
         evaluationScore = 0
         if dot.hasWon():
             goalDistance = 0
-            evaluationScore += 300 #victory bonus
+            evaluationScore += 300  # victory bonus
         else:
-            goalDistance = dot.getScalarDistance(dot.getPos(),self.goalPos)
+            goalDistance = dot.getScalarDistance(dot.getPos(), self.goalPos)
         evaluationScore += self.maxGoalProximity - goalDistance
         if not dot.getIsDead():
-            evaluationScore += 30 #survival bonus
+            evaluationScore += 30  # survival bonus
         if evaluationScore > 0:
             return int(evaluationScore)
         else:
             return 0
-    
+
     def visualUpdates(self):
         self.checkEvents()
-        self.populator.screen.fill((255,255,255))
+        self.populator.screen.fill((255, 255, 255))
         self.drawGoal()
         self.drawDots()
         pygame.display.flip()
@@ -140,28 +142,28 @@ class Environment: #one created for every generation, simulates them and evaluat
 
     def getDots(self):
         return self.currentDots
-    
+
     def getTotalEval(self):
         return self.totalEval
 
 
-class Dot: # individual dots that are what learn to reach the goal
+class Dot:  # individual dots that are what learn to reach the goal
     def __init__(self, parent, numInstructions):
         self.constants = Constants()
         self.eval = 0
         self.wonStep = 0
         self.instructions = []
-        self.pos = [125,245] #temp values
-        self.acc = [0,0]
+        self.pos = [125, 245]  # temp values
+        self.acc = [0, 0]
         self.numInstructions = numInstructions
         self.parent = parent
         self.color = (0, 0, 0)
         self.isDead = False
         self.wonGame = False
-        self.moveSpeed = 1.5 #
+        self.moveSpeed = 1
         self.inheret()
 
-    def inheret(self): #creates the base instructions for the dot
+    def inheret(self):  # creates the base instructions for the dot
         if self.parent == 0:  # if no parent
             for instruction in range(self.numInstructions):
                 self.instructions.append([randint(-10, 10), randint(-10, 10)])
@@ -171,23 +173,24 @@ class Dot: # individual dots that are what learn to reach the goal
             self.instructions = self.parent.getInstructions()
             self.color = self.parent.getColor()
 
-    def mutate(self, mutChance): #tweaks the instructions slightly based on mutChance
+    def mutate(self, mutChance):  # tweaks the instructions slightly based on mutChance
         # instructions
         for instruction in self.instructions:
             roll = randint(0, 1000)
-            if roll <= mutChance:
-                instruction[0] += randint(-2,2)
-                instruction[1] += randint(-2,2)
-        #color
+            if roll <= mutChance*1000:
+                instruction[0] += randint(-2, 2)
+                instruction[1] += randint(-2, 2)
+        # color
         self.color = (randint(0, 255), randint(0, 255), randint(0, 255))
 
-    def move(self, step): #updates acc based on the instructions and then position based on acc 
+    def move(self, step):  # updates acc based on the instructions and then position based on acc
         self.acc[0] += self.instructions[step][0] / 10
         self.acc[1] += self.instructions[step][1] / 10
         self.pos[0] += self.acc[0] * self.moveSpeed
         self.pos[1] += self.acc[1] * self.moveSpeed
 
-    def checkForDeath(self, goalPos, goalRad,step): #checks for conditions meaning that this cell is dead
+    # checks for conditions meaning that this cell is dead
+    def checkForDeath(self, goalPos, goalRad, step):
         # boundary
         if 0 > self.pos[0] or self.pos[0] > self.constants.SCREEN_WIDTH:
             self.isDead = True
@@ -196,18 +199,19 @@ class Dot: # individual dots that are what learn to reach the goal
             self.isDead = True
             self.wonGame = False
         # goal
-        if self.getScalarDistance(self.pos,goalPos) <= goalRad:
+        if self.getScalarDistance(self.pos, goalPos) <= goalRad:
             self.isDead = True
             self.wonGame = True
             self.wonStep = step
-        
-    def getScalarDistance(self,a,b): #returns the scalar distance between 2 sets of coordinates
+
+    # returns the scalar distance between 2 sets of coordinates
+    def getScalarDistance(self, a, b):
         distX = a[0]-b[0]
         distY = a[1]-b[1]
         scalarDistance = sqrt(distX**2 + distY**2)
         return scalarDistance
-        
-#----------------Getters and Setters from here----------------#
+
+# ----------------Getters and Setters from here----------------#
     def getPos(self):
         return self.pos
 
@@ -228,11 +232,12 @@ class Dot: # individual dots that are what learn to reach the goal
 
     def getEval(self):
         return self.eval
-    
+
     def setEval(self, val):
         self.eval = val
 
-if __name__ == '__main__': #runs if this file is run
+
+if __name__ == '__main__':  # runs if this file is run
     running = True
     p = Populator()
     while running:
@@ -240,4 +245,3 @@ if __name__ == '__main__': #runs if this file is run
         p.mutateBatch()
         p.runNewEnvironment()
         input("enter to continue...")
-
