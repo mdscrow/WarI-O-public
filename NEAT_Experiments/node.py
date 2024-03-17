@@ -21,8 +21,14 @@ class InputNode(Node):
         super().__init__(id)
         self.type = 'i' #input
 
+    def sensor(self):
+        self.output = 0
+
 
 class OutputNode(Node):
     def __init__(self, id):
         super().__init__(id)
         self.type = 'o' #output
+
+    def Activation(self, inputVal):
+        return inputVal >= self.av
