@@ -21,7 +21,6 @@ class Species():
         return self.eval
     
     def reproduce(self): #extremely basic asexual reproduction, just copies the genome completely into the next gen
-        self.calcTotalEval()
         roll = randint(0, self.eval)
         for member in self.members:
             if member.eval >= roll:
