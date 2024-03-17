@@ -1,4 +1,5 @@
 from random import randint
+from math import e
 
 class Node():
     def __init__(self, id):
@@ -11,6 +12,9 @@ class Node():
 
     def getNodeType(self):
         return self.type
+
+    def Activation(self,inputVal):
+        return 1 / (1 + e**(self.av-inputVal)) #sigmoid function with the activation value
 
 class InputNode(Node):
     def __init__(self, id):
