@@ -10,6 +10,6 @@ class Connection():
         return [self.input, self.output]
     
     def setInnov(self):
-        
+        pass
         
 
