@@ -12,6 +12,7 @@ from connection import *
 
 class Genome():
     def __init__(self):
+        self.eval = 0
         self.innovations = []
         self.nodeCount = 0
         self.innovationCount = 0
@@ -72,6 +73,8 @@ class Genome():
     def getAvgWeight(self):
         return self.avgWeight
 
+    def getEval(self):
+        return self.eval
 
 
 a = Genome()
