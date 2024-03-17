@@ -19,6 +19,9 @@ class Connection():
     def setInnov(self):
         pass
 
+    def enable(self):
+        self.enabled = True
+
     def getWeight(self):
         return self.weight
         
