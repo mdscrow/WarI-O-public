@@ -28,7 +28,12 @@ class InputNode(Node):
 class OutputNode(Node):
     def __init__(self, id):
         super().__init__(id)
+        self.activated = False
         self.type = 'o' #output
 
+    def isActivated(self):
+        return self.activated
+
     def Activation(self, inputVal):
+        self.activated = inputVal >= self.av
         return inputVal >= self.av
