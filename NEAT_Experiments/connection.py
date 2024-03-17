@@ -5,3 +5,11 @@ class Connection():
         self.innovation = innovation #innovation should only be set once enabled
         self.weight = 1
         self.enabled = False
+
+    def getConnectedNodes(self):
+        return [self.input, self.output]
+    
+    def setInnov(self):
+        
+        
+
