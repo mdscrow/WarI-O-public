@@ -11,6 +11,7 @@ class Brain():
         self.disjointImportance = 0
         self.weightDifferenceImportance = 0
         self.genomes = []
+        self.oldGenomes = []
         self.innovTracks = []
         self.totalGlobalInnov = 0
 
@@ -31,7 +32,7 @@ class Brain():
         self.innovBubbleSort()
         return self.totalGlobalInnov
         
-    def newGeneration(self):
+    def specialize(self):
         initial = True
         for genome in self.genomes:
             if initial == True:
@@ -39,16 +40,43 @@ class Brain():
                 self.addSpecies(genome)
                 initial = False
             else:
-                speciased = False
+                specialized = False
                 for species in self.species:
-                    if speciased == False:
-                        speciased = self.compareToSpecies(genome,species)
-                if speciased == False:
+                    if specialized == False:
+                        specialized = self.compareToSpecies(genome,species)
+                if specialized == False:
                     self.addSpecies(genome)
+    
+    def findTotalEval(self):
+        totalEval = 0
+        for species in self.species:
+            totalEval += species.getEval()
+        return totalEval
 
+    def reproduce(self):
+        self.genomes = []
+        totalEval = self.findTotalEval
+        for species in self.species:
+            size = species.getEval()//totalEval
+            for population in range(size):
+                self.genomes.append(species.reproduce())
+        while len(self.genomes) < self.noGenomes:
+            print(f'missing {self.noGenomes-len(self.genomes)} genomes, adding random population')
+            roll = randint(0,len(self.species)-1)
+            self.genomes.append(self.species[roll].reproduce())
+        while len(self.genomes) > self.noGenomes:
+            print (f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
+            self.genomes.pop(len(self.genomes)-1)
 
-
+    def mutate(self):
+        # for each genome
+        # roll a number 
+        #mutate either extra node extra connection or neither
+        # validate whether an extra connection / node is even possible
+        # check and update new innovations
+        pass
                 
+        
             
     def compareToSpecies(self,genome,species):
         randomMember = species.selectRandomMember()
