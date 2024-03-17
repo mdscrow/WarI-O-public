@@ -1,12 +1,6 @@
 from node import *
 from connection import *
 
-a = 2
-b = 4
-c = 3
-d = 6
-e = 1
-f = 5
 
 
 # in: 1,2,3,4,5,6
