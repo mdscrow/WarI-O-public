@@ -76,8 +76,8 @@ class Genome():
                 self.createNode()
             self.enableConnection()
         
-    def enableConnection():
-        pass
+    def enableConnection(self,a,b):
+        self.connections[a][b].enable()
 
 
     def react(self):
