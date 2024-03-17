@@ -1,7 +1,10 @@
 # controlls innovation numbers and speciation and the like, anything done outside of genomes
 
+from species import *
+
 class Brain():
     def __init__(self):
+        self.species = []
         self.compatabilityThreshold = 0
         self.excessImportance = 0
         self.disjointImportance = 0
@@ -27,8 +30,51 @@ class Brain():
         return self.totalGlobalInnov
         
     def newGeneration(self):
-        # gene 1 initial species
-        self.genomes[1] 
+        initial = True
+        for genome in self.genomes:
+            if initial == True:
+                # genome 1 initial species
+                self.addSpecies(self.genomes[0])
+                initial = False
+            
+    def compareToSpecies(self,genome,species):
+        randomMember = species.selectRandomMember()
 
-    def addSpecies():
-        pass
+    def assessTopology(self,a,b):
+        disjoint = 0
+        excess = 0
+        topologyA = self.bubbleSort(a.getInnovations())
+        topologyB = self.bubbleSort(b.getInnovations())
+        rangeA = self.findInnovationRange(topologyA)
+        rangeB = self.findInnovationRange(topologyB)
+        
+    def bubbleSort(self,a): # keeping this just in case just to be safe for the future but it should really never be needed
+        sorting = True
+        while sorting:
+            sorting = False
+            for index in range(self.a):
+                try:
+                    if a[index] > a[index+1]:
+                        nodeTemp = a[index]
+                        a[index]= a[index+1]
+                        a[index+1] = nodeTemp
+                        sorting = True #continues the loop if any changes are made this cycle
+                except IndexError: # should catch the error from the last node not having a following node
+                    pass
+
+    def findInnovationRange(self,topology):
+        lowest = topology[0]
+        highest = topology[0]
+        for innovation in topology:
+            if innovation < lowest:
+                lowest = innovation
+            elif innovation > highest:
+                highest = innovation
+        return[lowest,highest]
+        
+
+
+
+
+    def addSpecies(self,initialMember):
+        self.species.append(Species(initialMember))
