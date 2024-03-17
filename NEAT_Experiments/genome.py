@@ -12,6 +12,7 @@ from connection import *
 
 class Genome():
     def __init__(self):
+        self.previousOutputs = []
         self.eval = 0
         self.innovations = []
         self.nodeCount = 0
@@ -22,6 +23,7 @@ class Genome():
         self.newNodeChanced = 0.03
         self.nodes = []
         self.connections = []
+
 
     def createNode(self, special=""):
         self.nodeCount += 1
@@ -40,14 +42,66 @@ class Genome():
         for outNode in range(self.outs):
             self.createNode("output")
 
-    
-
     def formatConnections(self): # maintains the structure of the connections array
         while len(self.connections) < self.nodeCount:
             self.connections.append([])
         for giver in self.connections:
             while len(giver) < self.nodeCount:
                 giver.append("-")
+
+    def checkConnections(self,id):
+        activeConnections = []
+        for connection in self.connections[id]:
+            try:
+                if connection.isActive():
+                    activeConnections.append(connection)
+            except TypeError:
+                pass
+        return activeConnections 
+
+
+
+
+    def react(self):
+        outputs = []
+        changing = True
+        cycleCounter = 0
+        while changing:
+            changes = 0
+            if cycleCounter == 0:
+                for nodeID in range(self.nodes):
+                    self.nodes[nodeID].activation()
+                    connectionsToFollow = self.checkConnections(nodeID)
+                    for connection in connectionsToFollow:
+                        inputCarryValues = connection.weighInputs(nodeID.getOutput())
+                        self.nodes[inputCarryValues[1]].addInput(inputCarryValues[0])
+            else:
+                for nodeID in range(self.nodes):
+                    if self.nodes[nodeID].wasAltered():
+                        changes += 1
+                        self.nodes[nodeID].activation()
+                        connectionsToFollow = self.checkConnections(nodeID)
+                        for connection in connectionsToFollow:
+                            inputCarryValues = connection.weighInputs(nodeID.getOutput())
+                            self.nodes[inputCarryValues[1]].addInput(inputCarryValues[0])
+                    
+            cycleCounter += 1
+            if cycleCounter >= 10 or changes == 0:
+                changing = False 
+        
+        # returning the outputs
+        for node in self.nodes:
+            if node.getNodeType() == "o":
+                outputs.append(node.finalValue)
+        
+
+        # for i in range ins
+        # check for enabled connections in connections
+        # add output * weight to input of the connected node
+        # do this feed forward for every node
+        # repeat (excluding inputs) until a full run of updated inputs is completed with no changes
+        # return the outputs
+        
 
     def fillConnections(self):
         takers = [] #nodes that have incoming connections

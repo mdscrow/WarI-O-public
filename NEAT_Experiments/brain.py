@@ -74,6 +74,7 @@ class Brain():
         # roll a number 
         #mutate either extra node extra connection or neither
         # validate whether an extra connection / node is even possible
+        # cull loops
         # check and update new innovations
         pass
                 

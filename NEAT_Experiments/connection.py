@@ -7,8 +7,11 @@ class Connection():
         self.weight = randint(0,1000) / 1000
         self.enabled = False
 
+    def isActive(self):
+        return self.enabled
+
     def weighInputs(self,unweightedInput):
-        return unweightedInput * self.weight
+        return [unweightedInput * self.weight, self.outputNode] # returns the new input and the node it goes to
 
     def getConnectedNodes(self):
         return [self.input, self.output]
