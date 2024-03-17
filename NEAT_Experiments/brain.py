@@ -57,6 +57,7 @@ class Brain():
         self.genomes = []
         totalEval = self.findTotalEval
         for species in self.species:
+            species.calcTotalEval()
             size = species.getEval()//totalEval
             for population in range(size):
                 self.genomes.append(species.reproduce())
