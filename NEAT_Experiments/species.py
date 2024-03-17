@@ -1,7 +1,8 @@
 from random import randint
 class Species():
-    def __init__(self):
+    def __init__(self,initialMember):
         self.members = []
+        self.members.append(initialMember)
 
     def addmember(self,member):
         self.members.append(member)
