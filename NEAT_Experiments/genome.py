@@ -29,8 +29,12 @@ class Genome():
         self.nodeCount += 1
         if special == "input":
             self.nodes.append(InputNode(self.nodeCount))
+            self.formatConnections()
+            self.fillConnections()
         elif special == "output":
             self.nodes.append(OutputNode(self.nodeCount))
+            self.formatConnections()
+            self.fillConnections()
         else: #change this to function properly like neat
             self.nodes.append(Node(self.nodeCount))
             actives = self.getActiveConnections()
@@ -43,8 +47,7 @@ class Genome():
             self.enableConnection(self.nodeCount,toRemove[0])
             self.enableConnection(toRemove[1],self.nodeCount)
             self.nodes[toRemove[0]][toRemove[1]] = 0
-        self.formatConnections()
-        self.fillConnections()
+        
 
     def initialize(self):
         for inNode in range(self.ins):
@@ -73,8 +76,20 @@ class Genome():
     def mutate(self,roll):
         if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
             if roll < self.newNodeChance * 1000:
-                self.createNode()
-            self.enableConnection()
+                if len(self.getActiveConnections) > 0:
+                    self.createNode()
+            else:
+                deactivated = []
+                for x in range(len(self.connections)):
+                    for y in range(len(self.connections[0])):
+                        if isinstance(self.connections[x][y],object):
+                            if not self.connections[x][y].isActive():
+                                deactivated.append([x,y])
+                if len(deactivated) > 0:
+                    roll = randint(0,len(deactivated)-1)
+                    self.enableConnection(deactivated[roll][0],deactivated[roll][1])
+
+                    
         
     def enableConnection(self,a,b):
         self.connections[a][b].enable()
