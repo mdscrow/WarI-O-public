@@ -64,6 +64,13 @@ class Genome():
 
     def getInnovations(self):
         return self.innovations
+    
+    def getWeightFromConnection(self,x,y):
+        return self.connections[x][y].getWeight()
+    
+
+    def getAvgWeight(self):
+        return self.avgWeight
 
 
 
