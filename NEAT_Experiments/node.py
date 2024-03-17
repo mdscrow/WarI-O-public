@@ -6,6 +6,9 @@ class Node():
         self.type = 'h' #hidden
         self.av = randint(0,1000) #done like this to avoid floats, this can be imagined as 0,1 to 3dp
 
+    def getID(self):
+        return self.id
+
     def getNodeType(self):
         return self.type
 
