@@ -65,6 +65,7 @@ class Genome():
 
 
     def fillConnections(self):
+        self.innovationCount = 0
         takers = [] #nodes that have incoming connections
         givers = [] #nodes that have outgoing connections
         for node in self.nodes:
@@ -74,7 +75,9 @@ class Genome():
                 givers.append(node.getID())
         for giver in givers:
             for taker in takers:
-                self.connections[giver-1][taker-1] = Connection(giver,taker) #-1 as id starts counting from 1
+                self.innovationCount += 1
+                if  isinstance(self.connections[giver-1][taker-1], str): # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
+                    self.connections[giver-1][taker-1] = Connection(giver,taker,self.innovationCount) #-1 as id starts counting from 1
 
 
 a = Genome()
