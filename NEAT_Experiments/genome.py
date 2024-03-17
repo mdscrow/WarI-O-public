@@ -1,4 +1,5 @@
 from node import *
+from connection import *
 
 a = 2
 b = 4
@@ -13,7 +14,6 @@ f = 5
 # first hidden node would be 11
 
 # connections will be a 2d list, for example, a -> b would be connections[a][b], b -> a would be connections[b][a]
-
 
 
 class Genome():
@@ -42,7 +42,7 @@ class Genome():
         for outNode in range(self.outs):
             self.createNode("output")
 
-    def bubbleSortNodes(self):
+    def bubbleSortNodes(self): # keeping this just in case just to be safe for the future but it should really never be needed
         sorting = True
         while sorting:
             sorting = False
@@ -56,6 +56,29 @@ class Genome():
                 except IndexError: # should catch the error from the last node not having a following node
                     pass
 
+    def formatConnections(self): # maintains the structure of the connections array
+        while len(self.connections) < self.nodeCount:
+            self.connections.append([])
+        for giver in self.connections:
+            while len(giver) < self.nodeCount:
+                giver.append("-")
 
-        
 
+    def fillConnections(self):
+        takers = [] #nodes that have incoming connections
+        givers = [] #nodes that have outgoing connections
+        for node in self.nodes:
+            if node.getNodeType() != 'i':
+                takers.append(node.getID())
+            if node.getNodeType() != 'o':
+                givers.append(node.getID())
+        for giver in givers:
+            for taker in takers:
+                self.connections[giver-1][taker-1] = Connection(giver,taker) #-1 as id starts counting from 1
+
+
+a = Genome()
+a.initialize()
+a.formatConnections()
+a.fillConnections()
+print(a.connections)
