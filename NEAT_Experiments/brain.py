@@ -27,6 +27,7 @@ class Brain():
     def addInnovation(self,nD):
         self.totalGlobalInnov += 1
         self.innovTracks.append([nD, self.totalGlobalInnov])
+        self.innovBubbleSort()
         return self.totalGlobalInnov
         
     def newGeneration(self):
@@ -39,25 +40,56 @@ class Brain():
             
     def compareToSpecies(self,genome,species):
         randomMember = species.selectRandomMember()
+        assessment = self.assessTopology(genome,randomMember)
+
 
     def assessTopology(self,a,b):
         disjoint = 0
         excess = 0
-        topologyA = self.bubbleSort(a.getInnovations())
-        topologyB = self.bubbleSort(b.getInnovations())
+        topologyA =  a.getInnovations()
+        topologyB = b.getInnovations()
         rangeA = self.findInnovationRange(topologyA)
         rangeB = self.findInnovationRange(topologyB)
+        outstandingA = []
+        outstandingB = topologyB.copy()
+        commonGenes = []
+        #disjoint and excess
+        for ainn in topologyA:
+            matched = False
+            for binn in topologyB:
+                if ainn == binn:
+                    matched = True
+                    outstandingB.pop(binn)
+                    commonGenes.append(ainn)
+            if matched == False:
+                outstandingA.append(ainn)
+        for innov in outstandingA:
+            if rangeB[0] >= innov >= rangeB[1]:
+                disjoint +=1
+            else:
+                excess += 1
+        #avg weight difference
+        totalDiff = 0
+        for common in commonGenes:
+            geneDetails = self.innovTracks[common][0]
+            weightA = a.getWeightFromConnection(geneDetails[0],geneDetails[1])
+            weightB = b.getWeightFromConnection(geneDetails[0],geneDetails[1])
+            totalDiff += abs(weightA-weightB)
+        avgDiff = totalDiff/len(commonGenes)
+        return [disjoint, excess,avgDiff]
+                        
+
         
-    def bubbleSort(self,a): # keeping this just in case just to be safe for the future but it should really never be needed
+    def innovBubbleSort(self): # keeping this just in case just to be safe for the future but it should really never be needed
         sorting = True
         while sorting:
             sorting = False
-            for index in range(self.a):
+            for index in range(self.innovTracks):
                 try:
-                    if a[index] > a[index+1]:
-                        nodeTemp = a[index]
-                        a[index]= a[index+1]
-                        a[index+1] = nodeTemp
+                    if self.innovTracks[index][1] > self.innovTracks[index+1][1]:
+                        temp = self.innovTracks[index]
+                        self.innovTracks[index] = self.innovTracks[index+1]
+                        self.innovTracks[index+1] = temp
                         sorting = True #continues the loop if any changes are made this cycle
                 except IndexError: # should catch the error from the last node not having a following node
                     pass
