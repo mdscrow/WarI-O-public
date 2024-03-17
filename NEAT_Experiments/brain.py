@@ -70,13 +70,19 @@ class Brain():
             self.genomes.pop(len(self.genomes)-1)
 
     def mutate(self):
+        for genome in self.genomes:
+            roll = randint(0,1000)
+            genome.mutate(roll)
+            genomeConnections = genome.getActiveConnections()
+            for connection in genomeConnections:
+                genome.addInnovation(self.newConnectionInnov(connection))
+
         # for each genome
         # roll a number 
         #mutate either extra node extra connection or neither
         # validate whether an extra connection / node is even possible
-        # cull loops
         # check and update new innovations
-        pass
+        
                 
         
             
