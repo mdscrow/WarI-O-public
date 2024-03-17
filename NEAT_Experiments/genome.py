@@ -20,7 +20,7 @@ class Genome():
         self.ins = 6
         self.outs = 4
         self.newConnectionChance = 0.3
-        self.newNodeChanced = 0.03
+        self.newNodeChance = 0.03
         self.nodes = []
         self.connections = []
 
@@ -31,7 +31,7 @@ class Genome():
             self.nodes.append(InputNode(self.nodeCount))
         elif special == "output":
             self.nodes.append(OutputNode(self.nodeCount))
-        else:
+        else: #change this to function properly like neat
             self.nodes.append(Node(self.nodeCount))
         self.formatConnections()
         self.fillConnections()
@@ -60,6 +60,14 @@ class Genome():
         return activeConnections 
 
 
+    def mutate(self,roll):
+        if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
+            if roll < self.newNodeChance * 1000:
+                self.createNode()
+            self.enableConnection()
+        
+    def enableConnection():
+        pass
 
 
     def react(self):
@@ -127,9 +135,22 @@ class Genome():
     def getAvgWeight(self):
         return self.avgWeight
 
+    def getActiveConnections(self):
+        activeConnections = []
+        for x in self.connections:
+            for y in x:
+                if isinstance(y,object):
+                    if y.isActive():
+                        activeConnections.append(y)
+        return activeConnections
+
+
+
     def getEval(self):
         return self.eval
 
+    def addInnovation(self,number):
+        self.innovations.append(number)
 
 a = Genome()
 a.initialize()
