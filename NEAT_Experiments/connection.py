@@ -15,5 +15,8 @@ class Connection():
     
     def setInnov(self):
         pass
+
+    def getWeight(self):
+        return self.weight
         
 
