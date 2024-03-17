@@ -21,4 +21,5 @@ class Brain():
         self.innovTracks.append([nD, self.totalGlobalInnov])
         return self.totalGlobalInnov
         
-        
+    def newGeneration(self):
+        pass
