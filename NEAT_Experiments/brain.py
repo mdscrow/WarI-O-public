@@ -2,6 +2,11 @@
 
 class Brain():
     def __init__(self):
+        self.compatabilityThreshold = 0
+        self.excessImportance = 0
+        self.disjointImportance = 0
+        self.weightDifferenceImportance = 0
+        self.genomes = []
         self.innovTracks = []
         self.totalGlobalInnov = 0
 
@@ -22,4 +27,8 @@ class Brain():
         return self.totalGlobalInnov
         
     def newGeneration(self):
+        # gene 1 initial species
+        self.genomes[1] 
+
+    def addSpecies():
         pass
