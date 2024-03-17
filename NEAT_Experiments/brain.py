@@ -4,6 +4,7 @@ from species import *
 
 class Brain():
     def __init__(self):
+        self.noGenomes = 10
         self.species = []
         self.compatabilityThreshold = 0
         self.excessImportance = 0
@@ -35,12 +36,29 @@ class Brain():
         for genome in self.genomes:
             if initial == True:
                 # genome 1 initial species
-                self.addSpecies(self.genomes[0])
+                self.addSpecies(genome)
                 initial = False
+            else:
+                speciased = False
+                for species in self.species:
+                    if speciased == False:
+                        speciased = self.compareToSpecies(genome,species)
+                if speciased == False:
+                    self.addSpecies(genome)
+
+
+
+                
             
     def compareToSpecies(self,genome,species):
         randomMember = species.selectRandomMember()
         assessment = self.assessTopology(genome,randomMember)
+        compatability = (assessment[1]*self.excessImportance)/self.noGenomes + (assessment[0]*self.disjointImportance)/self.noGenomes + assessment[2]*self.weightDifferenceImportance
+        if compatability >= self.compatabilityThreshold:
+            species.addMember(genome)
+            return True
+        else:
+            return False
 
 
     def assessTopology(self,a,b):
