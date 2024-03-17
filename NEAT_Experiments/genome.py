@@ -12,6 +12,7 @@ from connection import *
 
 class Genome():
     def __init__(self):
+        self.innovations = []
         self.nodeCount = 0
         self.innovationCount = 0
         self.ins = 6
@@ -38,19 +39,7 @@ class Genome():
         for outNode in range(self.outs):
             self.createNode("output")
 
-    def bubbleSortNodes(self): # keeping this just in case just to be safe for the future but it should really never be needed
-        sorting = True
-        while sorting:
-            sorting = False
-            for node in range(self.nodeCount):
-                try:
-                    if self.nodes[node].getID() > self.nodes[node+1].getID():
-                        nodeTemp = self.nodes[node]
-                        self.nodes[node] = self.nodes[node+1]
-                        self.nodes[node+1] = nodeTemp
-                        sorting = True #continues the loop if any changes are made this cycle
-                except IndexError: # should catch the error from the last node not having a following node
-                    pass
+    
 
     def formatConnections(self): # maintains the structure of the connections array
         while len(self.connections) < self.nodeCount:
@@ -72,6 +61,9 @@ class Genome():
                 if  isinstance(self.connections[giver-1][taker-1], str): # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
                     self.connections[giver-1][taker-1] = Connection(giver,taker,self.innovationCount) #-1 as id starts counting from 1
                     self.connections[taker-1][giver-1] = 0 # stops two way connections
+
+    def getInnovations(self):
+        return self.innovations
 
 
 
