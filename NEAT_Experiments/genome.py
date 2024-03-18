@@ -74,8 +74,11 @@ class Genome():
             self.enableConnection()
 
     def enableConnection(self, a, b):
-        self.connections[a][b].enable()
-        self.connections[b][a] = 0
+        try:
+            self.connections[a][b].enable()
+            self.connections[b][a] = 0
+        except AttributeError:
+            print(f'connection {a} -> {b} not possible')
 
     def react(self):
         outputs = []
@@ -165,4 +168,8 @@ a = Genome()
 a.initialize()
 a.formatConnections()
 a.fillConnections()
-print(a.connections)
+a.enableConnection(1, 7)
+a.createNode()
+a.enableConnection(7, 7)
+
+print(a.connections[7][7].isActive())
