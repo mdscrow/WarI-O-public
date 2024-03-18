@@ -133,8 +133,10 @@ class Genome():
                 givers.append(node.getID())
         for giver in givers:
             for taker in takers:
+                if giver == taker:
+                    self.connections[giver-1][taker-1] = 0
                 # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
-                if isinstance(self.connections[giver-1][taker-1], str):
+                elif isinstance(self.connections[giver-1][taker-1], str):
                     # -1 as id starts counting from 1
                     self.connections[giver-1][taker -
                                               1] = Connection(giver, taker)
@@ -172,6 +174,6 @@ a.enableConnection(1, 7)
 a.createNode()
 a.createNode()
 a.createNode()
-a.enableConnection(10, 10)
+a.enableConnection(11, 11)
 
-print(a.connections[10][10].isActive())
+print(a.connections[11][11].isActive())
