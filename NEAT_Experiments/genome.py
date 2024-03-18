@@ -35,11 +35,11 @@ class Genome():
             roll = randint(0, len(actives)-1)
             for connection in range(len(actives)):
                 if connection == roll:
-                    toRemove = self.actives[roll].getConnectedNodes()
+                    toRemove = actives[roll].getConnectedNodes()
             self.formatConnections()
             self.fillConnections()
-            self.enableConnection(self.nodeCount, toRemove[0])
-            self.enableConnection(toRemove[1], self.nodeCount)
+            self.enableConnection(toRemove[0]-1, self.nodeCount-1)
+            self.enableConnection(self.nodeCount-1, toRemove[1])
             self.nodes[toRemove[0]][toRemove[1]] = 0
         self.formatConnections()
         self.fillConnections()
