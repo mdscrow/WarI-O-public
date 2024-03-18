@@ -2,7 +2,6 @@ from node import *
 from connection import *
 
 
-
 # in: 1,2,3,4,5,6
 # out 7,8,9,10
 # first hidden node would be 11
@@ -24,24 +23,23 @@ class Genome():
         self.nodes = []
         self.connections = []
 
-
     def createNode(self, special=""):
         self.nodeCount += 1
         if special == "input":
             self.nodes.append(InputNode(self.nodeCount))
         elif special == "output":
             self.nodes.append(OutputNode(self.nodeCount))
-        else: #change this to function properly like neat
+        else:  # change this to function properly like neat
             self.nodes.append(Node(self.nodeCount))
             actives = self.getActiveConnections()
-            roll = randint(0,len(actives)-1)
+            roll = randint(0, len(actives)-1)
             for connection in range(len(actives)):
                 if connection == roll:
                     toRemove = self.actives[roll].getConnectedNodes()
             self.formatConnections()
             self.fillConnections()
-            self.enableConnection(self.nodeCount,toRemove[0])
-            self.enableConnection(toRemove[1],self.nodeCount)
+            self.enableConnection(self.nodeCount, toRemove[0])
+            self.enableConnection(toRemove[1], self.nodeCount)
             self.nodes[toRemove[0]][toRemove[1]] = 0
         self.formatConnections()
         self.fillConnections()
@@ -52,14 +50,14 @@ class Genome():
         for outNode in range(self.outs):
             self.createNode("output")
 
-    def formatConnections(self): # maintains the structure of the connections array
+    def formatConnections(self):  # maintains the structure of the connections array
         while len(self.connections) < self.nodeCount:
             self.connections.append([])
         for giver in self.connections:
             while len(giver) < self.nodeCount:
                 giver.append("-")
 
-    def checkConnections(self,id):
+    def checkConnections(self, id):
         activeConnections = []
         for connection in self.connections[id]:
             try:
@@ -67,18 +65,16 @@ class Genome():
                     activeConnections.append(connection)
             except TypeError:
                 pass
-        return activeConnections 
+        return activeConnections
 
-
-    def mutate(self,roll):
+    def mutate(self, roll):
         if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
             if roll < self.newNodeChance * 1000:
                 self.createNode()
             self.enableConnection()
-        
-    def enableConnection(self,a,b):
-        self.connections[a][b].enable()
 
+    def enableConnection(self, a, b):
+        self.connections[a][b].enable()
 
     def react(self):
         outputs = []
@@ -91,8 +87,10 @@ class Genome():
                     self.nodes[nodeID].activation()
                     connectionsToFollow = self.checkConnections(nodeID)
                     for connection in connectionsToFollow:
-                        inputCarryValues = connection.weighInputs(nodeID.getOutput())
-                        self.nodes[inputCarryValues[1]].addInput(inputCarryValues[0])
+                        inputCarryValues = connection.weighInputs(
+                            nodeID.getOutput())
+                        self.nodes[inputCarryValues[1]].addInput(
+                            inputCarryValues[0])
             else:
                 for nodeID in range(self.nodes):
                     if self.nodes[nodeID].wasAltered():
@@ -100,18 +98,19 @@ class Genome():
                         self.nodes[nodeID].activation()
                         connectionsToFollow = self.checkConnections(nodeID)
                         for connection in connectionsToFollow:
-                            inputCarryValues = connection.weighInputs(nodeID.getOutput())
-                            self.nodes[inputCarryValues[1]].addInput(inputCarryValues[0])
-                    
+                            inputCarryValues = connection.weighInputs(
+                                nodeID.getOutput())
+                            self.nodes[inputCarryValues[1]].addInput(
+                                inputCarryValues[0])
+
             cycleCounter += 1
             if cycleCounter >= 10 or changes == 0:
-                changing = False 
-        
+                changing = False
+
         # returning the outputs
         for node in self.nodes:
             if node.getNodeType() == "o":
                 outputs.append(node.finalValue)
-        
 
         # for i in range ins
         # check for enabled connections in connections
@@ -119,11 +118,10 @@ class Genome():
         # do this feed forward for every node
         # repeat (excluding inputs) until a full run of updated inputs is completed with no changes
         # return the outputs
-        
 
     def fillConnections(self):
-        takers = [] #nodes that have incoming connections
-        givers = [] #nodes that have outgoing connections
+        takers = []  # nodes that have incoming connections
+        givers = []  # nodes that have outgoing connections
         for node in self.nodes:
             if node.getNodeType() != 'i':
                 takers.append(node.getID())
@@ -131,16 +129,17 @@ class Genome():
                 givers.append(node.getID())
         for giver in givers:
             for taker in takers:
-                if  isinstance(self.connections[giver-1][taker-1], str): # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
-                    self.connections[giver-1][taker-1] = Connection(giver,taker,self.innovationCount) #-1 as id starts counting from 1
-                    self.connections[taker-1][giver-1] = 0 # stops two way connections
+                # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
+                if isinstance(self.connections[giver-1][taker-1], str):
+                    # -1 as id starts counting from 1
+                    self.connections[giver-1][taker -
+                                              1] = Connection(giver, taker)
 
     def getInnovations(self):
         return self.innovations
-    
-    def getWeightFromConnection(self,x,y):
+
+    def getWeightFromConnection(self, x, y):
         return self.connections[x][y].getWeight()
-    
 
     def getAvgWeight(self):
         return self.avgWeight
@@ -149,18 +148,17 @@ class Genome():
         activeConnections = []
         for x in self.connections:
             for y in x:
-                if isinstance(y,object):
+                if isinstance(y, object):
                     if y.isActive():
                         activeConnections.append(y)
         return activeConnections
 
-
-
     def getEval(self):
         return self.eval
 
-    def addInnovation(self,number):
+    def addInnovation(self, number):
         self.innovations.append(number)
+
 
 a = Genome()
 a.initialize()
