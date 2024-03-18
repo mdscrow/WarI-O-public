@@ -89,7 +89,7 @@ class Genome():
 
                     
 
-    def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, 
+    def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
             self.connections[a-1][b-1].enable()
             self.connections[b-1][a-1] = 0
@@ -102,7 +102,8 @@ class Genome():
         cycleCounter = 0
         while changing:
             changes = 0
-            if cycleCounter == 0:           # does this on the first (foundation) loop
+            # does this on the first (foundation) loop
+            if cycleCounter == 0:           
                 for nodeID in range(self.nodes):
                     self.nodes[nodeID].activation()
                     connectionsToFollow = self.checkConnections(nodeID)
@@ -111,8 +112,8 @@ class Genome():
                             nodeID.getOutput())
                         self.nodes[inputCarryValues[1]].addInput(
                             inputCarryValues[0])
-                        
-            else:                           # does this for all the subsequent (reinforcement) loops
+             # does this for all the subsequent (reinforcement) loops            
+            else:                          
                 for nodeID in range(self.nodes): 
                     if self.nodes[nodeID].wasAltered():
                         changes += 1
@@ -123,12 +124,10 @@ class Genome():
                                 nodeID.getOutput())
                             self.nodes[inputCarryValues[1]].addInput(
                                 inputCarryValues[0])
-            
             #counts the cycles and ends the loop
             cycleCounter += 1
             if cycleCounter >= 10 or changes == 0:
                 changing = False
-
         # returns the outputs
         for node in self.nodes:
             if node.getNodeType() == "o":
