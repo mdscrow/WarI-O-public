@@ -131,6 +131,7 @@ class Genome():
         for node in self.nodes:
             if node.getNodeType() == "o":
                 outputs.append(node.finalValue)
+        return outputs
 
         # for i in range ins
         # check for enabled connections in connections
@@ -192,4 +193,3 @@ a.createNode()
 a.createNode()
 a.enableConnection(11, 11)
 
-print(a.connections[11][11].isActive())
