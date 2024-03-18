@@ -23,7 +23,7 @@ class Genome():
         self.nodes = []
         self.connections = []
 
-    def createNode(self, special=""):
+    def createNode(self, special=""): # creates a node, special determines an input or ouput node otherwise just creates a hidden node
         self.nodeCount += 1
         if special == "input":
             self.nodes.append(InputNode(self.nodeCount))
@@ -48,30 +48,30 @@ class Genome():
         self.formatConnections()
         self.fillConnections()
 
-    def initialize(self):
+    def initialize(self): # creates the initial input an output nodes
         for inNode in range(self.ins):
             self.createNode("input")
         for outNode in range(self.outs):
             self.createNode("output")
 
-    def formatConnections(self):  # maintains the structure of the connections array
+    def formatConnections(self):  # maintains the structure of the connections array, uses "-" to fill non-existant connections and creates an empty list full of blank spaces for every node
         while len(self.connections) < self.nodeCount:
             self.connections.append([])
         for giver in self.connections:
             while len(giver) < self.nodeCount:
                 giver.append("-")
 
-    def checkConnections(self, id):
+    def checkConnections(self, id): # given a node ID, returns a list of every active outgoing connection from that node
         activeConnections = []
         for connection in self.connections[id]:
             try:
                 if connection.isActive():
                     activeConnections.append(connection)
-            except TypeError:
-                pass
+            except AttributeError:
+                print('expected error, attempted check of non connection object')
         return activeConnections
 
-    def mutate(self, roll):
+    def mutate(self, roll): #given a roll from brain, calls either enableConnection, createNode or nothing. Also makes sure not to generate any new connections or nodes if its impossible to do so 
         if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
             if roll < self.newNodeChance * 1000:
                 if len(self.getActiveConnections) > 0:
@@ -89,20 +89,20 @@ class Genome():
 
                     
 
-    def enableConnection(self, a, b):
+    def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, 
         try:
             self.connections[a-1][b-1].enable()
             self.connections[b-1][a-1] = 0
-        except AttributeError:
-            print(f'connection {a} -> {b} not possible')
+        except AttributeError: # catches the error if this is an invalid connection and prints a message to console
+            print(f'connection failed: connection {a} -> {b} not possible')
 
-    def react(self):
+    def react(self): # handles the math and calculations from node to node, then returns the output
         outputs = []
         changing = True
         cycleCounter = 0
         while changing:
             changes = 0
-            if cycleCounter == 0:
+            if cycleCounter == 0:           # does this on the first (foundation) loop
                 for nodeID in range(self.nodes):
                     self.nodes[nodeID].activation()
                     connectionsToFollow = self.checkConnections(nodeID)
@@ -111,8 +111,9 @@ class Genome():
                             nodeID.getOutput())
                         self.nodes[inputCarryValues[1]].addInput(
                             inputCarryValues[0])
-            else:
-                for nodeID in range(self.nodes):
+                        
+            else:                           # does this for all the subsequent (reinforcement) loops
+                for nodeID in range(self.nodes): 
                     if self.nodes[nodeID].wasAltered():
                         changes += 1
                         self.nodes[nodeID].activation()
@@ -122,25 +123,19 @@ class Genome():
                                 nodeID.getOutput())
                             self.nodes[inputCarryValues[1]].addInput(
                                 inputCarryValues[0])
-
+            
+            #counts the cycles and ends the loop
             cycleCounter += 1
             if cycleCounter >= 10 or changes == 0:
                 changing = False
 
-        # returning the outputs
+        # returns the outputs
         for node in self.nodes:
             if node.getNodeType() == "o":
                 outputs.append(node.finalValue)
         return outputs
 
-        # for i in range ins
-        # check for enabled connections in connections
-        # add output * weight to input of the connected node
-        # do this feed forward for every node
-        # repeat (excluding inputs) until a full run of updated inputs is completed with no changes
-        # return the outputs
-
-    def fillConnections(self):
+    def fillConnections(self): # creates every possible connection in a deactivated state, does not override already existing connections, marks permenantly invalid connections as 0
         takers = []  # nodes that have incoming connections
         givers = []  # nodes that have outgoing connections
         for node in self.nodes:
@@ -150,7 +145,7 @@ class Genome():
                 givers.append(node.getID())
         for giver in givers:
             for taker in takers:
-                if giver == taker:
+                if giver == taker: #invalidates self -> self connections
                     self.connections[giver-1][taker-1] = 0
                 # stops it from overriding existing connections, the empty areas are strings (see formatConnections)
                 elif isinstance(self.connections[giver-1][taker-1], str):
@@ -158,7 +153,21 @@ class Genome():
                     self.connections[giver-1][taker -
                                               1] = Connection(giver, taker)
 
-    def getInnovations(self):
+    def getActiveConnections(self): # returns a list of every active connection in the genome
+        activeConnections = []
+        for x in self.connections:
+            for y in x:
+                if isinstance(y, Connection):
+                    if y.isActive():
+                        activeConnections.append(y)
+        return activeConnections
+    
+    def addInnovation(self, number): # is used by brain to store within the genome what innovations it has
+        self.innovations.append(number)
+    
+    #--getters--#
+
+    def getInnovations(self): 
         return self.innovations
 
     def getWeightFromConnection(self, x, y):
@@ -167,29 +176,19 @@ class Genome():
     def getAvgWeight(self):
         return self.avgWeight
 
-    def getActiveConnections(self):
-        activeConnections = []
-        for x in self.connections:
-            for y in x:
-                if isinstance(y, Connection):
-                    if y.isActive():
-                        activeConnections.append(y)
-        return activeConnections
-
     def getEval(self):
         return self.eval
 
-    def addInnovation(self, number):
-        self.innovations.append(number)
-
-
-a = Genome()
-a.initialize()
-a.formatConnections()
-a.fillConnections()
-a.enableConnection(1, 7)
-a.createNode()
-a.createNode()
-a.createNode()
-a.enableConnection(11, 11)
+#debugging
+if __name__ =="__main__":
+    a = Genome()
+    a.initialize()
+    a.formatConnections()
+    a.fillConnections()
+    a.enableConnection(1, 7)
+    a.createNode()
+    a.createNode()
+    a.createNode()
+    a.enableConnection(11, 11)
+    print(a.checkConnections(0))
 
