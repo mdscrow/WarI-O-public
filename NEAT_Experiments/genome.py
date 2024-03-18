@@ -38,8 +38,8 @@ class Genome():
                     toRemove = actives[roll].getConnectedNodes()
             self.formatConnections()
             self.fillConnections()
-            self.enableConnection(toRemove[0]-1, self.nodeCount-1)
-            self.enableConnection(self.nodeCount-1, toRemove[1])
+            self.enableConnection(toRemove[0], self.nodeCount)
+            self.enableConnection(self.nodeCount, toRemove[1])
             self.connections[toRemove[0]][toRemove[1]] = 0
         self.formatConnections()
         self.fillConnections()
@@ -75,8 +75,8 @@ class Genome():
 
     def enableConnection(self, a, b):
         try:
-            self.connections[a][b].enable()
-            self.connections[b][a] = 0
+            self.connections[a-1][b-1].enable()
+            self.connections[b-1][a-1] = 0
         except AttributeError:
             print(f'connection {a} -> {b} not possible')
 
@@ -170,6 +170,8 @@ a.formatConnections()
 a.fillConnections()
 a.enableConnection(1, 7)
 a.createNode()
-a.enableConnection(7, 7)
+a.createNode()
+a.createNode()
+a.enableConnection(10, 10)
 
-print(a.connections[7][7].isActive())
+print(a.connections[10][10].isActive())
