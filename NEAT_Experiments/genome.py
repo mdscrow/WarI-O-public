@@ -75,6 +75,7 @@ class Genome():
 
     def enableConnection(self, a, b):
         self.connections[a][b].enable()
+        self.connections[b][a] = 0
 
     def react(self):
         outputs = []
