@@ -5,20 +5,17 @@ class Species():
         self.members = []
         self.members.append(initialMember)
 
-    def addmember(self,member):
+    def addmember(self,member): #adds a genome to the species
         self.members.append(member)
 
-    def selectRandomMember(self):
+    def selectRandomMember(self): # returns a random member of the species
         memberNo = randint(0,len(self.members)-1)
         return self.members[memberNo]
     
-    def calcTotalEval(self):
+    def calcTotalEval(self): # sets the total eval of the species
         self.eval = 0
         for member in self.members:
             self.eval += member.getEval()
-
-    def getEval(self):
-        return self.eval
     
     def reproduce(self): #extremely basic asexual reproduction, just copies the genome completely into the next gen
         roll = randint(0, self.eval)
@@ -27,3 +24,9 @@ class Species():
                 return member
             else:
                 roll -= member.eval
+
+    def getEval(self): #getter
+        return self.eval
+
+if __name__ =="__main__":
+    print('debugger')
