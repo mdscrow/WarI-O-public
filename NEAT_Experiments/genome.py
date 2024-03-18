@@ -40,7 +40,7 @@ class Genome():
             self.fillConnections()
             self.enableConnection(toRemove[0]-1, self.nodeCount-1)
             self.enableConnection(self.nodeCount-1, toRemove[1])
-            self.nodes[toRemove[0]][toRemove[1]] = 0
+            self.connections[toRemove[0]][toRemove[1]] = 0
         self.formatConnections()
         self.fillConnections()
 
