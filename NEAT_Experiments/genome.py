@@ -132,7 +132,7 @@ class Genome():
         # returns the outputs
         for node in self.nodes:
             if node.getNodeType() == "o":
-                outputs.append(node.finalValue)
+                outputs.append(node.activation())
         return outputs
 
     def fillConnections(self): # creates every possible connection in a deactivated state, does not override already existing connections, marks permenantly invalid connections as 0
