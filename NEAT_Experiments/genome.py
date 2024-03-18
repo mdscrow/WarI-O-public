@@ -152,7 +152,7 @@ class Genome():
         activeConnections = []
         for x in self.connections:
             for y in x:
-                if isinstance(y, object):
+                if isinstance(y, Connection):
                     if y.isActive():
                         activeConnections.append(y)
         return activeConnections
