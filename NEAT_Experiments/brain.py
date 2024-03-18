@@ -15,7 +15,7 @@ class Brain():
         self.innovTracks = []
         self.totalGlobalInnov = 0
 
-    def newConnectionInnov(self,connection):
+    def newConnectionInnov(self,connection): # takes a connection and compares it to all existing innovations, passes the connected node data to addInonvation if not an existing innovation, returns the innovaiton number of the connection
         nodeData = connection.getConnectedNodes()
         if self.totalGlobalInnov == 0: # if the first ever connection
             return self.addInnovation(nodeData)
@@ -26,13 +26,13 @@ class Brain():
                 # as the method would have returned by now if there was an existing match we now now to add a new innovation
                 return self.addInnovation(nodeData)
             
-    def addInnovation(self,nD):
+    def addInnovation(self,nD): # is passed in a list containing the giver and taker, adds to the innovation tracker a new innovation in the form : [[{giver},{taker}],{self.totalGlobalInnov}]
         self.totalGlobalInnov += 1
         self.innovTracks.append([nD, self.totalGlobalInnov])
         self.innovBubbleSort()
         return self.totalGlobalInnov
         
-    def specialize(self):
+    def specialize(self): # loops through every genome and calls compareToSpecies and addSpecies as required (contains a cool algorithm in the else statement)
         initial = True
         for genome in self.genomes:
             if initial == True:
@@ -47,13 +47,13 @@ class Brain():
                 if specialized == False:
                     self.addSpecies(genome)
     
-    def findTotalEval(self):
+    def findTotalEval(self): # returns the summed evaluation score of the whole population
         totalEval = 0
         for species in self.species:
             totalEval += species.getEval()
         return totalEval
 
-    def reproduce(self):
+    def reproduce(self): # calculates each species size, makes each species reproduce one member per population size, selects randomly if there is too few genomes (due to rounding), and removes from the end if there is too many genomes (shouldn't happen)
         self.genomes = []
         totalEval = self.findTotalEval
         for species in self.species:
@@ -69,24 +69,15 @@ class Brain():
             print (f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
             self.genomes.pop(len(self.genomes)-1)
 
-    def mutate(self):
+    def mutate(self): #goes through each genome and makes them mutate
         for genome in self.genomes:
             roll = randint(0,1000)
             genome.mutate(roll)
             genomeConnections = genome.getActiveConnections()
             for connection in genomeConnections:
                 genome.addInnovation(self.newConnectionInnov(connection))
-
-        # for each genome
-        # roll a number 
-        #mutate either extra node extra connection or neither
-        # validate whether an extra connection / node is even possible
-        # check and update new innovations
-        
                 
-        
-            
-    def compareToSpecies(self,genome,species):
+    def compareToSpecies(self,genome,species): # selects a random member of the species and compares it to the genome using assesstopology and the formula from the 2002 paper, returns true if compatable and false if not
         randomMember = species.selectRandomMember()
         assessment = self.assessTopology(genome,randomMember)
         compatability = (assessment[1]*self.excessImportance)/self.noGenomes + (assessment[0]*self.disjointImportance)/self.noGenomes + assessment[2]*self.weightDifferenceImportance
@@ -97,7 +88,7 @@ class Brain():
             return False
 
 
-    def assessTopology(self,a,b):
+    def assessTopology(self,a,b): #between two nodes returns the disjoint, excess and average weight difference
         disjoint = 0
         excess = 0
         topologyA =  a.getInnovations()
@@ -134,7 +125,7 @@ class Brain():
                         
 
         
-    def innovBubbleSort(self): # keeping this just in case just to be safe for the future but it should really never be needed
+    def innovBubbleSort(self): # bubble sorts the innovation numbers, not strictly necissary but just in case
         sorting = True
         while sorting:
             sorting = False
@@ -145,10 +136,10 @@ class Brain():
                         self.innovTracks[index] = self.innovTracks[index+1]
                         self.innovTracks[index+1] = temp
                         sorting = True #continues the loop if any changes are made this cycle
-                except IndexError: # should catch the error from the last node not having a following node
-                    pass
+                except IndexError:
+                    print('expected error, bubble sort index gets too high')
 
-    def findInnovationRange(self,topology):
+    def findInnovationRange(self,topology): # returns the highest and lowest innovation values in a topology
         lowest = topology[0]
         highest = topology[0]
         for innovation in topology:
@@ -158,9 +149,8 @@ class Brain():
                 highest = innovation
         return[lowest,highest]
         
-
-
-
-
-    def addSpecies(self,initialMember):
+    def addSpecies(self,initialMember): #creates a new species with the initial member passed in
         self.species.append(Species(initialMember))
+
+if __name__ == "__main__":
+    print('debugging')
