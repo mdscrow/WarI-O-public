@@ -7,17 +7,16 @@ class Connection():
         self.weight = randint(0,1000) / 1000
         self.enabled = False
 
-    def isActive(self):
+    def weighInputs(self,unweightedInput): # takes an unweighted input and returns the weighted input as well as the ID of the node taking it
+        return [unweightedInput * self.weight, self.outputNode]
+    
+    #--getters--#
+
+    def isActive(self): #returns if enabled or not
         return self.enabled
-
-    def weighInputs(self,unweightedInput):
-        return [unweightedInput * self.weight, self.outputNode] # returns the new input and the node it goes to
-
+    
     def getConnectedNodes(self):
         return [self.input, self.output]
-    
-    def setInnov(self):
-        pass
 
     def enable(self):
         self.enabled = True
@@ -26,3 +25,5 @@ class Connection():
         return self.weight
         
 
+if __name__ =="__main__":
+    print('debugging')
