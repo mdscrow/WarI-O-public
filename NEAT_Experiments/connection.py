@@ -10,6 +10,9 @@ class Connection():
     def weighInputs(self,unweightedInput): # takes an unweighted input and returns the weighted input as well as the ID of the node taking it
         return [unweightedInput * self.weight, self.outputNode]
     
+    def enable(self): #sets enabled to true, exists to let external classes enable the connections
+        self.enabled = True
+
     #--getters--#
 
     def isActive(self): #returns if enabled or not
@@ -18,8 +21,6 @@ class Connection():
     def getConnectedNodes(self):
         return [self.input, self.output]
 
-    def enable(self):
-        self.enabled = True
 
     def getWeight(self):
         return self.weight
