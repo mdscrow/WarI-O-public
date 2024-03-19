@@ -20,6 +20,7 @@ def releaseAll():
 #https://baekalfen.github.io/PyBoy/index.html
 
 pb = PyBoy(ROM)
+pb.set_emulation_speed(0) # removes limit on speed of emulation
 pb.load_state(STATE_1)
 wario = pb.game_wrapper
 
@@ -32,6 +33,5 @@ while pb.tick():
 pb.screen.image.save("Wario1.png") # example of saving a screenshot
 
 pb.send_input(WindowEvent.PRESS_ARROW_DOWN) # this is how to do the inputs
-
 
 
