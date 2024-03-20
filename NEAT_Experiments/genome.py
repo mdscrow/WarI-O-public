@@ -89,6 +89,7 @@ class Genome():
                 if len(deactivated) > 0:
                     roll = randint(0,len(deactivated)-1)
                     self.enableConnection(deactivated[roll][0],deactivated[roll][1])
+                    print(f'roll: {roll}')
         else:
             for x in range(len(self.connections)):
                 for y in range(len(self.connections[0])):
@@ -113,8 +114,8 @@ class Genome():
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
-            self.connections[a-1][b-1].enable()
-            self.connections[b-1][a-1] = 0
+            self.connections[a][b].enable()
+            self.connections[b][a] = 0
         except AttributeError: # catches the error if this is an invalid connection and prints a message to console
             print(f'connection failed: connection {a} -> {b} not possible')
 
