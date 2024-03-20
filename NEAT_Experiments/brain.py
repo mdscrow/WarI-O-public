@@ -8,7 +8,7 @@ class Brain():
 
     def __init__(self):
         self.eden = True
-        self.noGenomes = 10
+        self.noGenomes = 5
         self.species = []
         self.compatabilityThreshold = 5
         self.excessImportance = 0.8
@@ -56,6 +56,10 @@ class Brain():
                     self.addSpecies(genome)
         self.genomes = []
         
+    def printInnovations(self):
+        for innovation in self.innovTracks:
+            print(innovation[0])
+        print('----')
 
 
     def findTotalEval(self):  # returns the summed evaluation score of the whole population
@@ -102,7 +106,7 @@ class Brain():
 
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
-            rawEvalData = genome.play(10) #evaluates after 200 frames
+            rawEvalData = genome.play(200) #evaluates after x frames
             zoneScore = rawEvalData[0] * 255
             positionScore = rawEvalData[1]
             coinScore = rawEvalData[2] * 100
@@ -202,3 +206,4 @@ if __name__ == "__main__":
         brain.specialize()
         brain.reproduce()
         brain.mutate()
+        brain.printInnovations()

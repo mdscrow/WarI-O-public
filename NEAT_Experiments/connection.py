@@ -4,7 +4,7 @@ class Connection():
     def __init__(self, inputNode, outputNode):
         self.input = inputNode
         self.output = outputNode
-        self.weight = randint(-1000,1000) / 1000
+        self.weight = randint(-2000,2000) / 1000
         self.enabled = False
 
     def weighInputs(self,unweightedInput): # takes an unweighted input and returns the weighted input as well as the ID of the node taking it
@@ -18,7 +18,7 @@ class Connection():
         if roll <= 80:
             self.weight = self.weight * (randint(90,110) / 100)
         else:
-            self.weight = randint(-1000,1000) / 1000
+            self.weight = randint(-2000,2000) / 1000
 
     #--getters--#
 

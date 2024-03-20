@@ -14,7 +14,6 @@ class Genome():
         self.previousOutputs = []
         self.eval = 0
         self.innovations = []
-        self.nodeCount = 0
         self.innovationCount = 0
         self.ins = 350
         self.outs = 6
@@ -36,17 +35,16 @@ class Genome():
         self.player = Player()
 
     def createNode(self, special=""): # creates a node, special determines an input or ouput node otherwise just creates a hidden node
-        self.nodeCount += 1
         if special == "input":
-            self.nodes.append(InputNode(self.nodeCount))
+            self.nodes.append(InputNode(len(self.nodes)+1))
             self.formatConnections()
             self.fillConnections()
         elif special == "output":
-            self.nodes.append(OutputNode(self.nodeCount))
+            self.nodes.append(OutputNode(len(self.nodes)+1))
             self.formatConnections()
             self.fillConnections()
         else: #change this to function properly like neat
-            self.nodes.append(Node(self.nodeCount))
+            self.nodes.append(Node(len(self.nodes) + 1))
             actives = self.getActiveConnections()
             roll = randint(0, len(actives)-1)
             for connection in range(len(actives)):
@@ -54,8 +52,8 @@ class Genome():
                     toRemove = actives[roll].getConnectedNodes()
             self.formatConnections()
             self.fillConnections()
-            self.enableConnection(toRemove[0], self.nodeCount)
-            self.enableConnection(self.nodeCount, toRemove[1])
+            self.enableConnection(toRemove[0], len(self.nodes))
+            self.enableConnection(len(self.nodes), toRemove[1]) 
             self.connections[toRemove[0]][toRemove[1]] = 0
         self.formatConnections()
         self.fillConnections()
@@ -98,8 +96,7 @@ class Genome():
                                 deactivated.append([x,y])
                 if len(deactivated) > 0:
                     roll = randint(0,len(deactivated)-1)
-                    self.enableConnection(deactivated[roll][0],deactivated[roll][1])
-                    print(f'roll: {roll}')
+                    self.enableConnection(deactivated[roll][0]+1,deactivated[roll][1]+1)
         else:
             for x in range(len(self.connections)):
                 for y in range(len(self.connections[0])):
@@ -111,6 +108,7 @@ class Genome():
         sensorData = self.player.advanceFrame() #initial tick
         self.updateInputNodes(sensorData)
         newInput = self.react()
+        print(newInput)
         self.player.advanceFrame(newInput)
         if frames <= 0:
             evalData = self.player.returnEvalData()
@@ -128,8 +126,8 @@ class Genome():
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
-            self.connections[a][b].enable()
-            self.connections[b][a] = 0
+            self.connections[a-1][b-1].enable()
+            self.connections[b-1][a-1] = 0
         except AttributeError: # catches the error if this is an invalid connection and prints a message to console
             print(f'connection failed: connection {a} -> {b} not possible')
 
@@ -149,8 +147,10 @@ class Genome():
                             self.nodes[nodeID].getOutput())
                         try:
                             self.nodes[inputCarryValues[1]-1].addInput(inputCarryValues[0])
-                        except IndexError:
-                            print(inputCarryValues)
+                        except:
+                            print(inputCarryValues[1],len(self.nodes))
+        
+
              # does this for all the subsequent (reinforcement) loops            
             else:                          
                 for nodeID in range(len(self.nodes)): 
