@@ -68,7 +68,9 @@ class Brain():
             self.eden = False
         else:
             self.genomes = []
-            totalEval = self.findTotalEval
+            totalEval = self.findTotalEval()
+            if totalEval == 0: #avoids division by 0 error if all evaluated 0
+                totalEval = 1
             for species in self.species:
                 species.calcTotalEval()
                 size = species.getEval()//totalEval
@@ -92,11 +94,12 @@ class Brain():
 
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
-            rawEvalData = genome.play(200) #evaluates after 200 frames
+            rawEvalData = genome.play(10) #evaluates after 200 frames
             zoneScore = rawEvalData[0] * 255
             positionScore = rawEvalData[1]
             coinScore = rawEvalData[2] * 100
-            genome.setEval(zoneScore*positionScore*coinScore)
+            genome.setEval(zoneScore+positionScore+coinScore)
+            print(genome.getEval())
 
 
     # selects a random member of the species and compares it to the genome using assesstopology and the formula from the 2002 paper, returns true if compatable and false if not
@@ -144,7 +147,10 @@ class Brain():
             weightA = a.getWeightFromConnection(geneDetails[0], geneDetails[1])
             weightB = b.getWeightFromConnection(geneDetails[0], geneDetails[1])
             totalDiff += abs(weightA-weightB)
-        avgDiff = totalDiff/len(commonGenes)
+        try: #catches rare division by 0 caused by the same weight numbers
+            avgDiff = totalDiff/len(commonGenes)
+        except ZeroDivisionError:
+            avgDiff = 0
         return [disjoint, excess, avgDiff]
 
     # bubble sorts the innovation numbers, not strictly necissary but just in case
@@ -164,14 +170,19 @@ class Brain():
 
     # returns the highest and lowest innovation values in a topology
     def findInnovationRange(self, topology):
-        lowest = topology[0]
-        highest = topology[0]
-        for innovation in topology:
-            if innovation < lowest:
-                lowest = innovation
-            elif innovation > highest:
-                highest = innovation
-        return [lowest, highest]
+        try:
+            lowest = topology[0]
+            highest = topology[0]
+            for innovation in topology:
+                if innovation < lowest:
+                    lowest = innovation
+                elif innovation > highest:
+                    highest = innovation
+            return [lowest, highest]
+        except IndexError:
+            print('innovationrange crashed')
+            lowest = 0
+            highest = 0
 
     # creates a new species with the initial member passed in
     def addSpecies(self, initialMember):
@@ -182,3 +193,5 @@ if __name__ == "__main__":
     b = Brain()
     b.reproduce()
     b.runGenomes()
+    b.specialize()
+    b.reproduce()
