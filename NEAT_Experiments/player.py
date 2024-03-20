@@ -68,9 +68,3 @@ class Player():
         coins = self.pb.memory[0xCA05]
 
         return [zone,pos,coins]
-
-p = Player()
-x = 0
-while True:
-    p.advanceFrame()
-    print(p.returnEvalData())

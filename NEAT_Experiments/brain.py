@@ -7,6 +7,7 @@ class Brain():
 
 
     def __init__(self):
+        self.eden = True
         self.noGenomes = 10
         self.species = []
         self.compatabilityThreshold = 0.5
@@ -61,23 +62,25 @@ class Brain():
         return totalEval
 
     def reproduce(self):  # calculates each species size, makes each species reproduce one member per population size, selects randomly if there is too few genomes (due to rounding), and removes from the end if there is too many genomes (shouldn't happen)
-        if eden:
+        if self.eden:
             while len(self.genomes) < self.noGenomes:
                 self.noGenomes.append(Genome())
-        self.genomes = []
-        totalEval = self.findTotalEval
-        for species in self.species:
-            species.calcTotalEval()
-            size = species.getEval()//totalEval
-            for population in range(size):
-                self.genomes.append(species.reproduce())
-        while len(self.genomes) < self.noGenomes:
-            print(f'missing {self.noGenomes-len(self.genomes)} genomes, adding random population')
-            roll = randint(0, len(self.species)-1)
-            self.genomes.append(self.species[roll].reproduce())
-        while len(self.genomes) > self.noGenomes:
-            print(f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
-            self.genomes.pop(len(self.genomes)-1)
+            self.eden = False
+        else:
+            self.genomes = []
+            totalEval = self.findTotalEval
+            for species in self.species:
+                species.calcTotalEval()
+                size = species.getEval()//totalEval
+                for population in range(size):
+                    self.genomes.append(species.reproduce())
+            while len(self.genomes) < self.noGenomes:
+                print(f'missing {self.noGenomes-len(self.genomes)} genomes, adding random population')
+                roll = randint(0, len(self.species)-1)
+                self.genomes.append(self.species[roll].reproduce())
+            while len(self.genomes) > self.noGenomes:
+                print(f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
+                self.genomes.pop(len(self.genomes)-1)
 
     def mutate(self):  # goes through each genome and makes them mutate
         for genome in self.genomes:
