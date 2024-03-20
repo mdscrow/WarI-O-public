@@ -132,7 +132,7 @@ class Brain():
             for binn in topologyB:
                 if ainn == binn:
                     matched = True
-                    outstandingB.pop(binn)
+                    outstandingB.remove(binn)
                     commonGenes.append(ainn)
             if matched == False:
                 outstandingA.append(ainn)
@@ -182,8 +182,7 @@ class Brain():
             return [lowest, highest]
         except IndexError:
             print('innovationrange crashed')
-            lowest = 0
-            highest = 0
+            return [0,0]
 
     # creates a new species with the initial member passed in
     def addSpecies(self, initialMember):
