@@ -58,6 +58,7 @@ class Brain():
     def findTotalEval(self):  # returns the summed evaluation score of the whole population
         totalEval = 0
         for species in self.species:
+            species.calcTotalEval()
             totalEval += species.getEval()
         return totalEval
 
@@ -73,7 +74,7 @@ class Brain():
                 totalEval = 1
             for species in self.species:
                 species.calcTotalEval()
-                size = species.getEval()//totalEval
+                size = int((species.getEval()/totalEval)*self.noGenomes)
                 for population in range(size):
                     self.genomes.append(species.reproduce())
             while len(self.genomes) < self.noGenomes:
