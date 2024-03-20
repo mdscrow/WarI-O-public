@@ -39,8 +39,8 @@ class InputNode(Node): # input nodes
     def activation(self): # prevents a typical activation function from occuring
         pass
 
-    def sensor(self): # recieves the inputs from the game
-        self.output = 0
+    def sensor(self,sensed): # recieves the inputs from the game
+        self.output = sensed
 
 
 class OutputNode(Node): # output nodes
@@ -49,9 +49,9 @@ class OutputNode(Node): # output nodes
         self.activated = False
         self.type = 'o' #output
 
-    def activation(self, inputVal): # returns a bool if the input is greater than its threshold
-        self.activated = inputVal >= self.av
-        return inputVal >= self.av
+    def activation(self): # returns a bool if the input is greater than its threshold
+        self.activated = self.input >= self.av
+        return self.input >= self.av
     
 if __name__ =="__main__":
     print('debugger')

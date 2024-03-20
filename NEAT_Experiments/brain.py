@@ -64,7 +64,7 @@ class Brain():
     def reproduce(self):  # calculates each species size, makes each species reproduce one member per population size, selects randomly if there is too few genomes (due to rounding), and removes from the end if there is too many genomes (shouldn't happen)
         if self.eden:
             while len(self.genomes) < self.noGenomes:
-                self.noGenomes.append(Genome())
+                self.genomes.append(Genome())
             self.eden = False
         else:
             self.genomes = []
@@ -92,7 +92,7 @@ class Brain():
 
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
-            rawEvalData = genome.run(200) #evaluates after 200 frames
+            rawEvalData = genome.play(200) #evaluates after 200 frames
             zoneScore = rawEvalData[0] * 255
             positionScore = rawEvalData[1]
             coinScore = rawEvalData[2] * 100
@@ -181,3 +181,4 @@ class Brain():
 if __name__ == "__main__":
     b = Brain()
     b.reproduce()
+    b.runGenomes()

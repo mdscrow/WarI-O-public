@@ -22,6 +22,7 @@ class Genome():
         self.newNodeChance = 0.03
         self.nodes = []
         self.connections = []
+        self.initialize()
 
     def createNode(self, special=""): # creates a node, special determines an input or ouput node otherwise just creates a hidden node
         self.nodeCount += 1
@@ -106,7 +107,7 @@ class Genome():
 
     def updateInputNodes(self,data):
         for i in range(self.ins):
-            self.nodes[self.ins].sensor(data[i])
+            self.nodes[i].sensor(data[i])
 
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
@@ -124,7 +125,7 @@ class Genome():
             changes = 0
             # does this on the first (foundation) loop
             if cycleCounter == 0:           
-                for nodeID in range(self.nodes):
+                for nodeID in range(len(self.nodes)):
                     self.nodes[nodeID].activation()
                     connectionsToFollow = self.checkConnections(nodeID)
                     for connection in connectionsToFollow:
@@ -202,15 +203,4 @@ class Genome():
         return self.eval
 
 #debugging
-if __name__ =="__main__":
-    a = Genome()
-    a.initialize()
-    a.formatConnections()
-    a.fillConnections()
-    a.enableConnection(1, 7)
-    a.createNode()
-    a.createNode()
-    a.createNode()
-    a.enableConnection(11, 11)
-    print(a.checkConnections(0))
 
