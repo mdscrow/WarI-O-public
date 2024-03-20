@@ -13,6 +13,13 @@ class Connection():
     def enable(self): #sets enabled to true, exists to let external classes enable the connections
         self.enabled = True
 
+    def mutateWeight(self): # mutates the weight of the connection
+        roll = randint(0,100)
+        if roll <= 80:
+            self.weight = self.weight * (randint(90,110) / 100)
+        else:
+            self.weight = randint(-1000,1000) / 1000
+
     #--getters--#
 
     def isActive(self): #returns if enabled or not

@@ -86,6 +86,12 @@ class Genome():
                 if len(deactivated) > 0:
                     roll = randint(0,len(deactivated)-1)
                     self.enableConnection(deactivated[roll][0],deactivated[roll][1])
+        else:
+            for x in range(len(self.connections)):
+                for y in range(len(self.connections[0])):
+                    if isinstance(self.connections[x][y],Connection):
+                         self.connections[x][y].mutateWeight()
+            
 
                     
 

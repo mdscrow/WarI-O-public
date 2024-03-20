@@ -13,12 +13,14 @@ class Player():
             self.pb.tick()
         return self.returnSensorValues()
 
-    def returnSensorValues(self,tiles):
+    def returnSensorValues(self):
         bg = self.pb.tilemap_background[:,:]
         screenValues = []
-        for row in tiles:
+        for row in bg:
             for tile in row:
                 screenValues.append(tile)
+        
+        
         for spriteID in range(len(self.wario._sprites_on_screen())):
             sprite  = self.pb.get_sprite(spriteID)
             screenValues.append(sprite.y)
