@@ -35,7 +35,7 @@ class Player():
 
 
     def returnSensorValues(self):
-        bg = self.pb.tilemap_background[:,:]
+        bg = self.pb.tilemap_background[8:24,8:24]
         sensorValues = []
         for row in bg:
             for tile in row:
@@ -46,9 +46,18 @@ class Player():
             sprite  = self.pb.get_sprite(spriteID)
             sensorValues.append(sprite.y)
             sensorValues.append(sprite.x)
-        while len(sensorValues) < 1100:
+        while len(sensorValues) < 350: #filler values for enemy position
             sensorValues.append(0)
+        #normalizing
+        for value in range(len(sensorValues)):
+            sensorValues[value] =  self.normalizeValue(sensorValues[value])
         return sensorValues
+    
+    def normalizeValue(self,value):
+        max = 400
+        min = 0
+        newValue = (value - min)/(max-min)
+        return newValue
 
     def returnEvalData(self): # returns the data used for evaluation
         zoneMatchup = { #the zones are not nuemerically ordered in memory
