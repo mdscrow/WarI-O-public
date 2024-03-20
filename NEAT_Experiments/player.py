@@ -32,7 +32,9 @@ class Player():
             if input[5]:
                 self.pb.send_input(WindowEvent.PRESS_BUTTON_B)
         return self.returnSensorValues()
-
+    
+    def stop(self):
+        self.pb.stop()
 
     def returnSensorValues(self):
         bg = self.pb.tilemap_background[8:24,8:24]

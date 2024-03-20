@@ -12,8 +12,10 @@ class Node(): #the default node object, hidden nodes
 
     def activation(self): # applies sigmoid activation function to the full value of self.input and returns it
         self.altered = False 
-        return 1 / (1 + e**(self.av-self.input)) #sigmoid function with the activation value
-
+        try:
+            return 1 / (1 + e**(self.av-self.input)) #sigmoid function with the activation value
+        except OverflowError:
+            return 0 #an overflow error will happen if the number is too small to be represented as a floating point due to lack of precision, setting to 0 will be functionally the same and not crash
     def addInput(self,weightedInput): # recieves data from a connection
         self.input += weightedInput
         self.altered = True 
@@ -35,6 +37,7 @@ class InputNode(Node): # input nodes
         super().__init__(id)
         self.type = 'i' #input
         self.altered = False
+        self.av = 0.5
 
     def activation(self): # prevents a typical activation function from occuring
         pass

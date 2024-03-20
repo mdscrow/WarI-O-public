@@ -10,8 +10,7 @@ from player import *
 
 
 class Genome():
-    def __init__(self):
-        self.player = Player()
+    def __init__(self, inheret = None):
         self.previousOutputs = []
         self.eval = 0
         self.innovations = []
@@ -23,7 +22,18 @@ class Genome():
         self.newNodeChance = 0.03
         self.nodes = []
         self.connections = []
-        self.initialize()
+        if inheret:
+            self.nodes = inheret[0]
+            self.connections = inheret[1]
+        else:
+            self.player = Player()
+            self.initialize()
+
+    def stopPlayer(self):
+        self.player.stop()
+
+    def createPlayer(self):
+        self.player = Player()
 
     def createNode(self, special=""): # creates a node, special determines an input or ouput node otherwise just creates a hidden node
         self.nodeCount += 1
@@ -65,7 +75,7 @@ class Genome():
 
     def checkConnections(self, id): # given a node ID, returns a list of every active outgoing connection from that node
         activeConnections = []
-        for connection in self.connections[id]:
+        for connection in self.connections[id-1]:
             try:
                 if connection.isActive():
                     activeConnections.append(connection)
@@ -103,7 +113,8 @@ class Genome():
         newInput = self.react()
         self.player.advanceFrame(newInput)
         if frames <= 0:
-            return self.player.returnEvalData()
+            evalData = self.player.returnEvalData()
+            return evalData
         else:
             return self.play(frames-1)
 
@@ -111,11 +122,14 @@ class Genome():
         for i in range(self.ins):
             self.nodes[i].sensor(data[i])
 
+    def passData(self):
+        return [self.nodes.copy(),self.connections.copy()]
+
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
-            self.connections[a][b].enable()
-            self.connections[b][a] = 0
+            self.connections[a-1][b-1].enable()
+            self.connections[b-1][a-1] = 0
         except AttributeError: # catches the error if this is an invalid connection and prints a message to console
             print(f'connection failed: connection {a} -> {b} not possible')
 
@@ -133,8 +147,10 @@ class Genome():
                     for connection in connectionsToFollow:
                         inputCarryValues = connection.weighInputs(
                             self.nodes[nodeID].getOutput())
-                        self.nodes[inputCarryValues[1]].addInput(
-                            inputCarryValues[0])
+                        try:
+                            self.nodes[inputCarryValues[1]-1].addInput(inputCarryValues[0])
+                        except IndexError:
+                            print(inputCarryValues)
              # does this for all the subsequent (reinforcement) loops            
             else:                          
                 for nodeID in range(len(self.nodes)): 

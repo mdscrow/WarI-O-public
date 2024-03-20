@@ -10,7 +10,7 @@ class Brain():
         self.eden = True
         self.noGenomes = 10
         self.species = []
-        self.compatabilityThreshold = 0.5
+        self.compatabilityThreshold = 5
         self.excessImportance = 0.8
         self.disjointImportance = 0.8
         self.weightDifferenceImportance = 0.6
@@ -54,6 +54,9 @@ class Brain():
                         specialized = self.compareToSpecies(genome, species)
                 if specialized == False:
                     self.addSpecies(genome)
+        self.genomes = []
+        
+
 
     def findTotalEval(self):  # returns the summed evaluation score of the whole population
         totalEval = 0
@@ -84,6 +87,10 @@ class Brain():
             while len(self.genomes) > self.noGenomes:
                 print(f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
                 self.genomes.pop(len(self.genomes)-1)
+            self.species = []
+        #test
+            for genome in self.genomes:
+                genome.createPlayer()
 
     def mutate(self):  # goes through each genome and makes them mutate
         for genome in self.genomes:
@@ -100,7 +107,6 @@ class Brain():
             positionScore = rawEvalData[1]
             coinScore = rawEvalData[2] * 100
             genome.setEval(zoneScore+positionScore+coinScore)
-            print(genome.getEval())
 
 
     # selects a random member of the species and compares it to the genome using assesstopology and the formula from the 2002 paper, returns true if compatable and false if not
@@ -109,7 +115,7 @@ class Brain():
         assessment = self.assessTopology(genome, randomMember)
         compatability = (assessment[1]*self.excessImportance)/self.noGenomes + (assessment[0] *
                                                                                 self.disjointImportance)/self.noGenomes + assessment[2]*self.weightDifferenceImportance
-        if compatability >= self.compatabilityThreshold:
+        if compatability <= self.compatabilityThreshold:
             species.addMember(genome)
             return True
         else:
@@ -132,7 +138,10 @@ class Brain():
             for binn in topologyB:
                 if ainn == binn:
                     matched = True
-                    outstandingB.remove(binn)
+                    try:
+                        outstandingB.remove(binn)
+                    except ValueError:
+                        print(f'list.remove binn not in list')
                     commonGenes.append(ainn)
             if matched == False:
                 outstandingA.append(ainn)
@@ -144,9 +153,9 @@ class Brain():
         # avg weight difference
         totalDiff = 0
         for common in commonGenes:
-            geneDetails = self.innovTracks[common][0]
-            weightA = a.getWeightFromConnection(geneDetails[0], geneDetails[1])
-            weightB = b.getWeightFromConnection(geneDetails[0], geneDetails[1])
+            geneDetails = self.innovTracks[common-1][0]
+            weightA = a.getWeightFromConnection(geneDetails[0]-1, geneDetails[1]-1)
+            weightB = b.getWeightFromConnection(geneDetails[0]-1, geneDetails[1]-1)
             totalDiff += abs(weightA-weightB)
         try: #catches rare division by 0 caused by the same weight numbers
             avgDiff = totalDiff/len(commonGenes)
@@ -159,16 +168,12 @@ class Brain():
         sorting = True
         while sorting:
             sorting = False
-            for index in range(len(self.innovTracks)):
-                try:
-                    if self.innovTracks[index][1] > self.innovTracks[index+1][1]:
-                        temp = self.innovTracks[index]
-                        self.innovTracks[index] = self.innovTracks[index+1]
-                        self.innovTracks[index+1] = temp
-                        sorting = True  # continues the loop if any changes are made this cycle
-                except IndexError:
-                    print('expected error, bubble sort index gets too high')
-
+            for index in range(len(self.innovTracks)-1):
+                if self.innovTracks[index][1] > self.innovTracks[index+1][1]:
+                    temp = self.innovTracks[index]
+                    self.innovTracks[index] = self.innovTracks[index+1]
+                    self.innovTracks[index+1] = temp
+                    sorting = True  # continues the loop if any changes are made this cycle
     # returns the highest and lowest innovation values in a topology
     def findInnovationRange(self, topology):
         try:
@@ -181,7 +186,7 @@ class Brain():
                     highest = innovation
             return [lowest, highest]
         except IndexError:
-            print('innovationrange crashed')
+            print('innovation ran with no innovations, returning [0,0]')
             return [0,0]
 
     # creates a new species with the initial member passed in
@@ -190,10 +195,11 @@ class Brain():
 
 
 if __name__ == "__main__":
-    b = Brain()
-    while b.findTotalEval() < 1000:
-        b.reproduce()
-        b.runGenomes()
-        b.specialize()
-        b.reproduce()
-        b.mutate()
+    brain = Brain()
+    brain.reproduce()
+    while True:
+        print(brain.findTotalEval())
+        brain.runGenomes()
+        brain.specialize()
+        brain.reproduce()
+        brain.mutate()

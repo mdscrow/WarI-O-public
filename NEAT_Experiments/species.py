@@ -1,11 +1,14 @@
 from random import randint
+from pyboy import *
+from genome import *
+
 class Species():
     def __init__(self,initialMember):
         self.eval = 0
         self.members = []
         self.members.append(initialMember)
 
-    def addmember(self,member): #adds a genome to the species
+    def addMember(self,member): #adds a genome to the species
         self.members.append(member)
 
     def selectRandomMember(self): # returns a random member of the species
@@ -21,7 +24,8 @@ class Species():
         roll = randint(0, self.eval)
         for member in self.members:
             if member.eval >= roll:
-                return member
+                member.stopPlayer()
+                return Genome(member.passData())
             else:
                 roll -= member.eval
 
