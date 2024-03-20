@@ -22,7 +22,7 @@ class Brain():
     # takes a connection and compares it to all existing innovations, passes the connected node data to addInonvation if not an existing innovation, returns the innovaiton number of the connection
     def newConnectionInnov(self, connection):
         nodeData = connection.getConnectedNodes()
-        if self.total.GlobalInnov == 0:  # if the first ever connection
+        if self.totalGlobalInnov == 0:  # if the first ever connection
             return self.addInnovation(nodeData)
         else:  # if not the first ever connection
             for innov in self.innovTracks:
@@ -159,7 +159,7 @@ class Brain():
         sorting = True
         while sorting:
             sorting = False
-            for index in range(self.innovTracks):
+            for index in range(len(self.innovTracks)):
                 try:
                     if self.innovTracks[index][1] > self.innovTracks[index+1][1]:
                         temp = self.innovTracks[index]
@@ -192,7 +192,9 @@ class Brain():
 
 if __name__ == "__main__":
     b = Brain()
-    b.reproduce()
-    b.runGenomes()
-    b.specialize()
-    b.reproduce()
+    while b.findTotalEval() < 1000:
+        b.reproduce()
+        b.runGenomes()
+        b.specialize()
+        b.reproduce()
+        b.mutate()

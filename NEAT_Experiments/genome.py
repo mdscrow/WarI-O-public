@@ -17,7 +17,7 @@ class Genome():
         self.innovations = []
         self.nodeCount = 0
         self.innovationCount = 0
-        self.ins = 1100
+        self.ins = 350
         self.outs = 6
         self.newConnectionChance = 0.3
         self.newNodeChance = 0.03
@@ -77,13 +77,13 @@ class Genome():
     def mutate(self, roll): #given a roll from brain, calls either enableConnection, createNode or nothing. Also makes sure not to generate any new connections or nodes if its impossible to do so 
         if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
             if roll < self.newNodeChance * 1000:
-                if len(self.getActiveConnections) > 0:
+                if len(self.getActiveConnections()) > 0:
                     self.createNode()
             else:
                 deactivated = []
                 for x in range(len(self.connections)):
                     for y in range(len(self.connections[0])):
-                        if isinstance(self.connections[x][y],object):
+                        if isinstance(self.connections[x][y],Connection):
                             if not self.connections[x][y].isActive():
                                 deactivated.append([x,y])
                 if len(deactivated) > 0:
@@ -131,19 +131,19 @@ class Genome():
                     connectionsToFollow = self.checkConnections(nodeID)
                     for connection in connectionsToFollow:
                         inputCarryValues = connection.weighInputs(
-                            nodeID.getOutput())
+                            self.nodes[nodeID].getOutput())
                         self.nodes[inputCarryValues[1]].addInput(
                             inputCarryValues[0])
              # does this for all the subsequent (reinforcement) loops            
             else:                          
-                for nodeID in range(self.nodes): 
+                for nodeID in range(len(self.nodes)): 
                     if self.nodes[nodeID].wasAltered():
                         changes += 1
                         self.nodes[nodeID].activation()
                         connectionsToFollow = self.checkConnections(nodeID)
                         for connection in connectionsToFollow:
                             inputCarryValues = connection.weighInputs(
-                                nodeID.getOutput())
+                                self.nodes[nodeID].getOutput())
                             self.nodes[inputCarryValues[1]].addInput(
                                 inputCarryValues[0])
             #counts the cycles and ends the loop
