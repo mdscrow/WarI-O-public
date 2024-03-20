@@ -1,7 +1,7 @@
 # controlls innovation numbers and speciation and the like, anything done outside of genomes
 
 from species import *
-
+from genome import *
 
 class Brain():
 
@@ -9,10 +9,10 @@ class Brain():
     def __init__(self):
         self.noGenomes = 10
         self.species = []
-        self.compatabilityThreshold = 0
-        self.excessImportance = 0
-        self.disjointImportance = 0
-        self.weightDifferenceImportance = 0
+        self.compatabilityThreshold = 0.5
+        self.excessImportance = 0.8
+        self.disjointImportance = 0.8
+        self.weightDifferenceImportance = 0.6
         self.genomes = []
         self.oldGenomes = []
         self.innovTracks = []
@@ -61,6 +61,9 @@ class Brain():
         return totalEval
 
     def reproduce(self):  # calculates each species size, makes each species reproduce one member per population size, selects randomly if there is too few genomes (due to rounding), and removes from the end if there is too many genomes (shouldn't happen)
+        if eden:
+            while len(self.genomes) < self.noGenomes:
+                self.noGenomes.append(Genome())
         self.genomes = []
         totalEval = self.findTotalEval
         for species in self.species:
@@ -69,13 +72,11 @@ class Brain():
             for population in range(size):
                 self.genomes.append(species.reproduce())
         while len(self.genomes) < self.noGenomes:
-            print(f'missing {self.noGenomes-len(self.genomes)
-                             } genomes, adding random population')
+            print(f'missing {self.noGenomes-len(self.genomes)} genomes, adding random population')
             roll = randint(0, len(self.species)-1)
             self.genomes.append(self.species[roll].reproduce())
         while len(self.genomes) > self.noGenomes:
-            print(f'population overflowed by {
-                  len(self.genomes) - self.noGenomes}, removing excess')
+            print(f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
             self.genomes.pop(len(self.genomes)-1)
 
     def mutate(self):  # goes through each genome and makes them mutate
@@ -86,7 +87,7 @@ class Brain():
             for connection in genomeConnections:
                 genome.addInnovation(self.newConnectionInnov(connection))
 
-    def runGenomes(self):
+    def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
             rawEvalData = genome.run(200) #evaluates after 200 frames
             zoneScore = rawEvalData[0] * 255
@@ -175,4 +176,5 @@ class Brain():
 
 
 if __name__ == "__main__":
-    print('debugging')
+    b = Brain()
+    b.reproduce()
