@@ -32,6 +32,3 @@ class Connection():
     def getWeight(self):
         return self.weight
         
-
-if __name__ =="__main__":
-    print('debugging')

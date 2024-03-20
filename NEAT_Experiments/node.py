@@ -53,5 +53,3 @@ class OutputNode(Node): # output nodes
         self.activated = self.input >= self.av
         return self.input >= self.av
     
-if __name__ =="__main__":
-    print('debugger')

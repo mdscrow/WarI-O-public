@@ -27,6 +27,3 @@ class Species():
 
     def getEval(self): #getter
         return self.eval
-
-if __name__ =="__main__":
-    print('debugger')

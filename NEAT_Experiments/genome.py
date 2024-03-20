@@ -11,6 +11,7 @@ from player import *
 
 class Genome():
     def __init__(self):
+        self.player = Player()
         self.previousOutputs = []
         self.eval = 0
         self.innovations = []
@@ -69,7 +70,8 @@ class Genome():
                 if connection.isActive():
                     activeConnections.append(connection)
             except AttributeError:
-                print('expected error, attempted check of non connection object')
+                #print('expected error, attempted check of non connection object')
+                pass
         return activeConnections
 
     def mutate(self, roll): #given a roll from brain, calls either enableConnection, createNode or nothing. Also makes sure not to generate any new connections or nodes if its impossible to do so 
@@ -95,13 +97,12 @@ class Genome():
             
 
     def play(self,frames): # inputs into the game until done then returns evaluation data
-        player = Player()
-        sensorData = player.advanceFrame() #initial tick
+        sensorData = self.player.advanceFrame() #initial tick
         self.updateInputNodes(sensorData)
         newInput = self.react()
-        player.advanceFrame(newInput)
+        self.player.advanceFrame(newInput)
         if frames <= 0:
-            return player.returnEvalData()
+            return self.player.returnEvalData()
         else:
             return self.play(frames-1)
 
