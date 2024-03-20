@@ -4,7 +4,7 @@ class Connection():
     def __init__(self, inputNode, outputNode):
         self.input = inputNode
         self.output = outputNode
-        self.weight = randint(0,1000) / 1000
+        self.weight = randint(-1000,1000) / 1000
         self.enabled = False
 
     def weighInputs(self,unweightedInput): # takes an unweighted input and returns the weighted input as well as the ID of the node taking it
