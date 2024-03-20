@@ -67,10 +67,10 @@ class Genome():
             self.createNode("output")
 
     def formatConnections(self):  # maintains the structure of the connections array, uses "-" to fill non-existant connections and creates an empty list full of blank spaces for every node
-        while len(self.connections) < self.nodeCount:
+        while len(self.connections) < len(self.nodes):
             self.connections.append([])
         for giver in self.connections:
-            while len(giver) < self.nodeCount:
+            while len(giver) < len(self.nodes):
                 giver.append("-")
 
     def checkConnections(self, id): # given a node ID, returns a list of every active outgoing connection from that node
@@ -128,8 +128,8 @@ class Genome():
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
-            self.connections[a-1][b-1].enable()
-            self.connections[b-1][a-1] = 0
+            self.connections[a][b].enable()
+            self.connections[b][a] = 0
         except AttributeError: # catches the error if this is an invalid connection and prints a message to console
             print(f'connection failed: connection {a} -> {b} not possible')
 

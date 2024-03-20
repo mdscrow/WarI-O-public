@@ -8,7 +8,7 @@ class Node(): #the default node object, hidden nodes
         self.input = 0
         self.output = 0
         self.type = 'h' #hidden
-        self.av = randint(0,1000) #done like this to avoid floats, this can be imagined as 0,1 to 3dp
+        self.av = randint(0,1000) / 1000 #done like this to avoid floats, this can be imagined as 0,1 to 3dp
 
     def activation(self): # applies sigmoid activation function to the full value of self.input and returns it
         self.altered = False 

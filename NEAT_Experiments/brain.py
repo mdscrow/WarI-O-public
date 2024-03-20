@@ -198,7 +198,6 @@ if __name__ == "__main__":
     brain = Brain()
     brain.reproduce()
     while True:
-        print(brain.findTotalEval())
         brain.runGenomes()
         brain.specialize()
         brain.reproduce()
