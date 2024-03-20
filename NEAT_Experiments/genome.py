@@ -1,6 +1,6 @@
 from node import *
 from connection import *
-
+from player import *
 
 # in: 1,2,3,4,5,6
 # out 7,8,9,10
@@ -16,8 +16,8 @@ class Genome():
         self.innovations = []
         self.nodeCount = 0
         self.innovationCount = 0
-        self.ins = 6
-        self.outs = 4
+        self.ins = 1100
+        self.outs = 6
         self.newConnectionChance = 0.3
         self.newNodeChance = 0.03
         self.nodes = []
@@ -93,7 +93,21 @@ class Genome():
                          self.connections[x][y].mutateWeight()
             
 
-                    
+    def play(self,frames): # inputs into the game until done then returns evaluation data
+        player = Player()
+        sensorData = player.advanceFrame() #initial tick
+        self.updateInputNodes(sensorData)
+        newInput = self.react()
+        player.advanceFrame(newInput)
+        if frames <= 0:
+            return player.returnEvalData()
+        else:
+            return self.play(frames-1)
+
+    def updateInputNodes(self,data):
+        for i in range(self.ins):
+            self.nodes[self.ins].sensor(data[i])
+
 
     def enableConnection(self, a, b): # given an giver (a) and a taker(b) enables the connection between the two, also disables the inverse connection
         try:
@@ -169,6 +183,9 @@ class Genome():
     
     def addInnovation(self, number): # is used by brain to store within the genome what innovations it has
         self.innovations.append(number)
+
+    def setEval(self, score): #allows brain to assign an eval
+        self.eval = score
     
     #--getters--#
 

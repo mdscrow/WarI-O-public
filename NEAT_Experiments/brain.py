@@ -4,6 +4,8 @@ from species import *
 
 
 class Brain():
+
+
     def __init__(self):
         self.noGenomes = 10
         self.species = []
@@ -83,6 +85,15 @@ class Brain():
             genomeConnections = genome.getActiveConnections()
             for connection in genomeConnections:
                 genome.addInnovation(self.newConnectionInnov(connection))
+
+    def runGenomes(self):
+        for genome in self.genomes:
+            rawEvalData = genome.run(200) #evaluates after 200 frames
+            zoneScore = rawEvalData[0] * 255
+            positionScore = rawEvalData[1]
+            coinScore = rawEvalData[2] * 100
+            genome.setEval(zoneScore*positionScore*coinScore)
+
 
     # selects a random member of the species and compares it to the genome using assesstopology and the formula from the 2002 paper, returns true if compatable and false if not
     def compareToSpecies(self, genome, species):
