@@ -8,7 +8,7 @@ class Connection():
         self.enabled = False
 
     def weighInputs(self,unweightedInput): # takes an unweighted input and returns the weighted input as well as the ID of the node taking it
-        return [unweightedInput * self.weight, self.outputNode]
+        return [unweightedInput * self.weight, self.output]
     
     def enable(self): #sets enabled to true, exists to let external classes enable the connections
         self.enabled = True
