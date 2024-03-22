@@ -1,10 +1,10 @@
 # WarI-O
 My Computer science NEA
-Nueral network wario 
+Applying machine learning to play Wario Land 3
 
-# Todo
-### Another window for tweaking values
-### file for saving those values
-### scaleable pygame window
-### potentialy reascess rewards
-### reward for closest ever point
+# Requirements
+## - a debian/ubuntu based Linux distribution (I used Linux Mint Cinnamon)
+## - Python 3
+## - Pygame Module
+## - Pyboy Module
+
