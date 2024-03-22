@@ -3,9 +3,11 @@ from langchain_community.llms.ollama import *
 from langchain_core.prompts import ChatPromptTemplate
 llm = Ollama(model='llama2')
 
+
 class Converser():
     def __init__(self):
-        self.context = ["Bruce: Hey Mark!","Mark: Hey Bruce!", "Bruce: What's Up!?"]
+        self.context = ["Bruce: Hey Mark!",
+                        "Mark: Hey Bruce!", "Bruce: What's Up!?"]
 
     def pruneContext(self):
         while len(self.context) > 5:
@@ -13,13 +15,13 @@ class Converser():
 
     def getContext(self):
         return self.context
-    
-    def addContext(self,speaker,message):
+
+    def addContext(self, speaker, message):
         self.context.append(f'{speaker}: {message}')
 
 
 class Person():
-    def __init__(self,name,personality):
+    def __init__(self, name, personality):
         self.name = name
         self.personality = personality
 
@@ -28,14 +30,16 @@ class Person():
         self.context = ','.join(cList)
 
     def personalityToTemplate(self):
-        self.prompt = ChatPromptTemplate.from_messages([("system", "{self.personality}"),("system","{self.context}"),("human","{self.input}")])
+        self.prompt = ChatPromptTemplate.from_messages(
+            [("system", "{self.personality}"), ("system", "{self.context}"), ("human", "{self.input}")])
         print(self.self.prompt)
 
 # prompt = ChatPromptTemplate.from_messages([("system", "You are a cool cowboy from the wild west"),("user","{input}")])
 # chain = prompt | llm
 # print(chain.invoke({"input": "Howdy!"}))
 
+
 c = Converser()
-Mark = Person('Mark',"Kind and loving soul")
+Mark = Person('Mark', "Kind and loving soul")
 Mark.getContext()
 Mark.personalityToTemplate()
