@@ -1,6 +1,7 @@
 from node import *
 from connection import *
 from player import *
+from constants import *
 
 # in: 1,2,3,4,5,6
 # out 7,8,9,10
@@ -15,10 +16,6 @@ class Genome():
         self.eval = 0
         self.innovations = []
         self.innovationCount = 0
-        self.ins = 350
-        self.outs = 6
-        self.newConnectionChance = 0.3
-        self.newNodeChance = 0.03
         self.nodes = []
         self.connections = []
         if inheret:
@@ -59,9 +56,9 @@ class Genome():
         self.fillConnections()
 
     def initialize(self): # creates the initial input an output nodes
-        for inNode in range(self.ins):
+        for inNode in range(INPUTS):
             self.createNode("input")
-        for outNode in range(self.outs):
+        for outNode in range(OUPUTS):
             self.createNode("output")
 
     def formatConnections(self):  # maintains the structure of the connections array, uses "-" to fill non-existant connections and creates an empty list full of blank spaces for every node
@@ -83,8 +80,8 @@ class Genome():
         return activeConnections
 
     def mutate(self, roll): #given a roll from brain, calls either enableConnection, createNode or nothing. Also makes sure not to generate any new connections or nodes if its impossible to do so 
-        if roll < (self.newConnectionChance + self.newNodeChance) * 1000:
-            if roll < self.newNodeChance * 1000:
+        if roll < (NEW_CONNECTION_CHANCE + NEW_NODE_CHANCE) * 1000:
+            if roll < NEW_NODE_CHANCE * 1000:
                 if len(self.getActiveConnections()) > 0:
                     self.createNode()
             else:
@@ -116,7 +113,7 @@ class Genome():
             return self.play(frames-1)
 
     def updateInputNodes(self,data):
-        for i in range(self.ins):
+        for i in range(INPUTS):
             self.nodes[i].sensor(data[i])
 
     def passData(self):
