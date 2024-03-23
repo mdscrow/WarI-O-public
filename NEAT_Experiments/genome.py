@@ -52,9 +52,9 @@ class Genome():
                     toRemove = actives[roll].getConnectedNodes()
             self.formatConnections()
             self.fillConnections()
-            self.enableConnection(toRemove[0], len(self.nodes))
-            self.enableConnection(len(self.nodes), toRemove[1]) 
-            self.connections[toRemove[0]][toRemove[1]] = 0
+            self.enableConnection(toRemove[0]-1, len(self.nodes))
+            self.enableConnection(len(self.nodes), toRemove[1]-1) 
+            self.connections[toRemove[0]-1][toRemove[1]-1] = 0
         self.formatConnections()
         self.fillConnections()
 
@@ -67,9 +67,9 @@ class Genome():
     def formatConnections(self):  # maintains the structure of the connections array, uses "-" to fill non-existant connections and creates an empty list full of blank spaces for every node
         while len(self.connections) < len(self.nodes):
             self.connections.append([])
-        for giver in self.connections:
-            while len(giver) < len(self.nodes):
-                giver.append("-")
+        for giver in range(len(self.connections)):
+            while len(self.connections[giver]) < len(self.nodes):
+                self.connections[giver].append("-")
 
     def checkConnections(self, id): # given a node ID, returns a list of every active outgoing connection from that node
         activeConnections = []
@@ -108,7 +108,6 @@ class Genome():
         sensorData = self.player.advanceFrame() #initial tick
         self.updateInputNodes(sensorData)
         newInput = self.react()
-        print(newInput)
         self.player.advanceFrame(newInput)
         if frames <= 0:
             evalData = self.player.returnEvalData()
@@ -130,6 +129,8 @@ class Genome():
             self.connections[b-1][a-1] = 0
         except AttributeError: # catches the error if this is an invalid connection and prints a message to console
             print(f'connection failed: connection {a} -> {b} not possible')
+        except IndexError:
+            pass
 
     def react(self): # handles the math and calculations from node to node, then returns the output
         outputs = []
@@ -148,7 +149,7 @@ class Genome():
                         try:
                             self.nodes[inputCarryValues[1]-1].addInput(inputCarryValues[0])
                         except:
-                            print(inputCarryValues[1],len(self.nodes))
+                            pass
         
 
              # does this for all the subsequent (reinforcement) loops            

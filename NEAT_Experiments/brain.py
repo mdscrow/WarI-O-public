@@ -8,7 +8,7 @@ class Brain():
 
     def __init__(self):
         self.eden = True
-        self.noGenomes = 5
+        self.noGenomes = 10
         self.species = []
         self.compatabilityThreshold = 5
         self.excessImportance = 0.8
@@ -107,9 +107,9 @@ class Brain():
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
             rawEvalData = genome.play(200) #evaluates after x frames
-            zoneScore = rawEvalData[0] * 255
-            positionScore = rawEvalData[1]
-            coinScore = rawEvalData[2] * 100
+            zoneScore = rawEvalData[0] * 255 * 100
+            positionScore = rawEvalData[1] * 100
+            coinScore = rawEvalData[2] * 1000
             genome.setEval(zoneScore+positionScore+coinScore)
 
 

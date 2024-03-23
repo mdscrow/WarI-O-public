@@ -50,7 +50,7 @@ class OutputNode(Node): # output nodes
         super().__init__(id)
         self.activated = False
         self.type = 'o' #output
-        self.av = 0.3
+        self.av = 0.5
 
     def activation(self): # returns a bool if the input is greater than its threshold
         self.activated = self.input >= self.av
