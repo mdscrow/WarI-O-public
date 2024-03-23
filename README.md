@@ -3,7 +3,6 @@ My Computer science NEA
 Applying machine learning to play Wario Land 3
 
 ## Requirements
-below is a list of everything required other than Python3 and such
 
 ### NEAT
  - a debian/ubuntu based Linux distribution (I used Linux Mint Cinnamon)
@@ -21,3 +20,4 @@ below is a list of everything required other than Python3 and such
  - Langchain Module
  - Ollama
  - Llama2
+ - (additionally you must run 'ollama run llama2' in terminal before running the files)
