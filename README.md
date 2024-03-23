@@ -20,4 +20,25 @@ Applying machine learning to play Wario Land 3
  - Langchain Module
  - Ollama
  - Llama2
- - (additionally you must run 'ollama run llama2' in terminal before running the files)
+
+## Operation
+
+### General
+ - All files should be run from the folder 'WarI-O'
+
+### NEAT
+ - to run the main NEAT training algorithm run "brain.py"
+ - to run the entirely random bot made when experimenting with pyboy run "random_bot.py"
+
+### Random Bot
+- Run bot_random.py
+- optionally run button_visualizer.py
+- load wario.gbc (found in the Emulation directory) in mGBA
+-  Tools -> Scripting...
+-  File -> Load File... -> select bot_random.lua
+
+### Evo Dots
+ - simply run main.py
+
+### Langchain
+ - run 'ollama run llama2' before running the files
