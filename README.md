@@ -24,7 +24,7 @@ Applying machine learning to play Wario Land 3
 ## Operation
 
 ### General
- - All files should be run from the folder 'WarI-O'
+ - The WarI-O folder should not be renamed and the files should be run from within it
 
 ### NEAT
  - to run the main NEAT training algorithm run "brain.py"
