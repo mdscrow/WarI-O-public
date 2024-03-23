@@ -36,6 +36,7 @@ Applying machine learning to play Wario Land 3
 - load wario.gbc (found in the Emulation directory) in mGBA
 -  Tools -> Scripting...
 -  File -> Load File... -> select bot_random.lua
+-  (on some operating systems mGBA's scripting window doesn't have the file option, in this case you can change 'input' to the absolute path to the input file and copy+paste it into the scripting console)
 
 ### Evo Dots
  - simply run main.py
