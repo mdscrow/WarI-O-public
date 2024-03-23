@@ -2,18 +2,14 @@
 
 from species import *
 from genome import *
+from constants import *
 
 class Brain():
 
 
     def __init__(self):
         self.eden = True
-        self.noGenomes = 10
         self.species = []
-        self.compatabilityThreshold = 5
-        self.excessImportance = 0.8
-        self.disjointImportance = 0.8
-        self.weightDifferenceImportance = 0.6
         self.genomes = []
         self.oldGenomes = []
         self.innovTracks = []
@@ -71,7 +67,7 @@ class Brain():
 
     def reproduce(self):  # calculates each species size, makes each species reproduce one member per population size, selects randomly if there is too few genomes (due to rounding), and removes from the end if there is too many genomes (shouldn't happen)
         if self.eden:
-            while len(self.genomes) < self.noGenomes:
+            while len(self.genomes) < NO_GENOMES:
                 self.genomes.append(Genome())
             self.eden = False
         else:
@@ -81,15 +77,15 @@ class Brain():
                 totalEval = 1
             for species in self.species:
                 species.calcTotalEval()
-                size = int((species.getEval()/totalEval)*self.noGenomes)
+                size = int((species.getEval()/totalEval)*NO_GENOMES)
                 for population in range(size):
                     self.genomes.append(species.reproduce())
-            while len(self.genomes) < self.noGenomes:
-                print(f'missing {self.noGenomes-len(self.genomes)} genomes, adding random population')
+            while len(self.genomes) < NO_GENOMES:
+                print(f'missing {NO_GENOMES-len(self.genomes)} genomes, adding random population')
                 roll = randint(0, len(self.species)-1)
                 self.genomes.append(self.species[roll].reproduce())
-            while len(self.genomes) > self.noGenomes:
-                print(f'population overflowed by {len(self.genomes) - self.noGenomes}, removing excess')
+            while len(self.genomes) > NO_GENOMES:
+                print(f'population overflowed by {len(self.genomes) - NO_GENOMES}, removing excess')
                 self.genomes.pop(len(self.genomes)-1)
             self.species = []
         #test
@@ -107,9 +103,9 @@ class Brain():
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
             rawEvalData = genome.play(200) #evaluates after x frames
-            zoneScore = rawEvalData[0] * 255 * 100
-            positionScore = rawEvalData[1] * 100
-            coinScore = rawEvalData[2] * 1000
+            zoneScore = rawEvalData[0] * SCREEN_POINTS
+            positionScore = rawEvalData[1] * STEP_POINTS
+            coinScore = rawEvalData[2] * COIN_POINTS
             genome.setEval(zoneScore+positionScore+coinScore)
 
 
@@ -117,9 +113,9 @@ class Brain():
     def compareToSpecies(self, genome, species):
         randomMember = species.selectRandomMember()
         assessment = self.assessTopology(genome, randomMember)
-        compatability = (assessment[1]*self.excessImportance)/self.noGenomes + (assessment[0] *
-                                                                                self.disjointImportance)/self.noGenomes + assessment[2]*self.weightDifferenceImportance
-        if compatability <= self.compatabilityThreshold:
+        compatability = (assessment[1]*IMPORTANCE_EXCESS)/NO_GENOMES + (assessment[0] *
+                                                                                IMPORTANCE_DISJOINT)/NO_GENOMES + assessment[2]*IMPORTANCE_WEIGHT
+        if compatability <= COMP_THRESHOLD:
             species.addMember(genome)
             return True
         else:
