@@ -9,7 +9,7 @@ class Environment:  # one created for every generation, simulates them and evalu
         self.screen = screen
         self.currentDots = currentDots
 
-    def drawDots(self):  # draws each dot in its color and position, currently using radius of 3
+    def drawDots(self):  # draws each dot in its color and position
         for dot in self.currentDots:
             pygame.draw.circle(self.screen, dot.getColor(),
                                dot.getPos(), DOT_RADIUS)
