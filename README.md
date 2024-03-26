@@ -31,7 +31,6 @@ Applying machine learning to play Wario Land 3
 
 ### NEAT
  - to run the main NEAT training algorithm run "brain.py"
- - to run the entirely random bot made when experimenting with pyboy run "random_bot.py"
 
 ### Random Bot
 - Run bot_random.py
@@ -40,6 +39,7 @@ Applying machine learning to play Wario Land 3
 -  Tools -> Scripting...
 -  File -> Load File... -> select bot_random.lua
 -  (on some operating systems mGBA's scripting window doesn't have the file option, in this case you can change 'input' to the absolute path to the input file and copy+paste it into the scripting console)
+ - to run the pyboy random bot run pyboy_random_bot.py, no further steps required
 
 ### Evo Dots
  - simply run main.py
