@@ -1,5 +1,6 @@
 from pyboy import *
 from pyboy.utils import WindowEvent
+from constants import *
 
 class Player():
     def __init__(self):
@@ -49,7 +50,7 @@ class Player():
             sprite  = self.pb.get_sprite(spriteID)
             sensorValues.append(sprite.y)
             sensorValues.append(sprite.x)
-        while len(sensorValues) < 350: #filler values for enemy position
+        while len(sensorValues) < INPUTS: #filler values for enemy position
             sensorValues.append(0)
         #normalizing
         for value in range(len(sensorValues)):
