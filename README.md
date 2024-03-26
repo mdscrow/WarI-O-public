@@ -5,7 +5,7 @@ Applying machine learning to play Wario Land 3
 ## Requirements
 
 ### General
- - A ROM of Wario Land 3 for the gameboy color must be placed in the emulation folder and named wario.gbc
+ - A ROM of Wario Land 3 for the gameboy color within the emulation folder and named wario.gbc
 
 ### NEAT
  - a debian/ubuntu based Linux distribution (I used Linux Mint Cinnamon)
