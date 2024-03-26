@@ -31,6 +31,7 @@ class Player():
                 self.pb.send_input(WindowEvent.PRESS_BUTTON_A)
             if input[5]:
                 self.pb.send_input(WindowEvent.PRESS_BUTTON_B)
+            self.pb.tick()
         return self.returnSensorValues()
     
     def stop(self):

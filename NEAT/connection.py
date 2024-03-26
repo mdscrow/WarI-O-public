@@ -29,7 +29,6 @@ class Connection():
     def getConnectedNodes(self):
         return [self.input, self.output]
 
-
     def getWeight(self):
         return self.weight
         
