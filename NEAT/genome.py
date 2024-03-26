@@ -163,7 +163,7 @@ class Genome():
                                 inputCarryValues[0])
             #counts the cycles and ends the loop
             cycleCounter += 1
-            if cycleCounter >= 10 or changes == 0:
+            if cycleCounter >= MAX_CYCLES or changes == 0:
                 changing = False
         # returns the outputs
         for node in self.nodes:
