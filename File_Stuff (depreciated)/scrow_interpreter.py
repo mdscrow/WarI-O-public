@@ -61,7 +61,7 @@ class ScrowInterpreter:
             return self.outputVals[int(index)]
 
 
-scri = ScrowInterpreter('data.scrow')
+scri = ScrowInterpreter('File_Stuff (depreciated)/data.scrow')
 scri.setup()
 scri.UpdateData()
 print(scri.getData())

@@ -1,4 +1,4 @@
-# bad code, make better later
+
 
 import pygame
 
