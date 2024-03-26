@@ -5,12 +5,13 @@ Applying machine learning to play Wario Land 3
 ## Requirements
 
 ### General
- - A ROM of Wario Land 3 for the gameboy color within the emulation folder and named wario.gbc
+ - A ROM of Wario Land 3 for the gameboy color within the emulation directory and named wario.gbc
 
 ### NEAT
  - a debian/ubuntu based Linux distribution (I used Linux Mint Cinnamon)
  - Pygame Module
  - Pyboy Module
+ - The savestate you want to start from named wario.gbc.state in the emulation directory
 
 ### Random Bot
  - mGBA
