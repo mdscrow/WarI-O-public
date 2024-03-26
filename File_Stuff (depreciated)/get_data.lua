@@ -13,7 +13,7 @@ end
 
 
 local function writeFile()
-    local datafile = io.open("/Users/owen/NEA/WarI-O/data.scrow", "w")
+    local datafile = io.open("data.scrow", "w")
     datafile:write("768,256,4\n", getTiles(), getClosestEnemy(), getWarioPos())
     datafile:close()
 end
