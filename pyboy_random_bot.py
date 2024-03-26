@@ -2,8 +2,8 @@ from pyboy import *
 from pyboy.utils import WindowEvent
 from random import randint
 
-ROM = '/home/user/WarI-O/Emulation/wario.gbc'
-STATE_1 = open('/home/user/WarI-O/Emulation/wario.gbc.state','rb')
+ROM = 'Emulation/wario.gbc'
+STATE_1 = open('Emulation/wario.gbc.state','rb')
 
 inputs = [WindowEvent.PRESS_ARROW_DOWN,WindowEvent.PRESS_ARROW_LEFT,WindowEvent.PRESS_ARROW_RIGHT,WindowEvent.PRESS_ARROW_UP,WindowEvent.PRESS_BUTTON_A,WindowEvent.PRESS_BUTTON_B]
 def releaseAll():
