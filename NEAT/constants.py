@@ -1,6 +1,7 @@
 
 #simulation
 NO_GENOMES = 20
+NO_FRAMES = 200
 #specialisation
 COMP_THRESHOLD = 1
 IMPORTANCE_EXCESS = 0.8

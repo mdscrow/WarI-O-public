@@ -102,7 +102,7 @@ class Brain():
 
     def runGenomes(self): #runs and evaluates the genomes
         for genome in self.genomes:
-            rawEvalData = genome.play(200) #evaluates after x frames
+            rawEvalData = genome.play(NO_FRAMES) #evaluates after x frames
             zoneScore = rawEvalData[0] * SCREEN_POINTS
             positionScore = rawEvalData[1] * STEP_POINTS
             coinScore = rawEvalData[2] * COIN_POINTS
