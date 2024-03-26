@@ -19,7 +19,7 @@ class Reader():
         self.createMatrix()
 
     def getValuesToRead(self):
-        filename = 'data.scrow'
+        filename = 'File_Stuff (depreciated)/data.scrow'
         if filename.split(".")[-1] != "scrow":
             raise Exception("File is not a .scrow file")
         f = open(filename, "r")

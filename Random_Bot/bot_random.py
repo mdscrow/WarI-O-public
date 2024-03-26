@@ -13,6 +13,9 @@ class Button():
 
     def getLifespan(self):
         return self.lifespan
+    
+    def getClearTime(self):
+        return self.clearTime
 
 
 class Brain():
@@ -35,10 +38,10 @@ class Brain():
     def handleActivePresses(self):
         self._buttonsDown = ['0', '0', '0', '0', '0', '0']
         for press in self._presses:
-            if press.clearTime < time.time():
+            if press.getClearTime < time.time():
                 self._presses.remove(press)
             else:
-                self._buttonsDown[press._buttonId] = "1"
+                self._buttonsDown[press.getButtonId()] = "1"
 
     def writeToInputs(self):
         self.__inputs = open("Random Bot/inputs", "w")
