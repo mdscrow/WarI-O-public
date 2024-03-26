@@ -12,9 +12,9 @@ class InputStates():
         self.inputs = []
 
     def readNewInputs(self):
-        self.__inputs = open("inputs", "r")
-        self.inputs = self.__inputs.read().split("\n")
-        self.__inputs.close()
+        f = open("inputs", "r")
+        self.inputs = self.f.read().split("\n")
+        self.f.close()
 
     def getState(self, button):
         return int(self.inputs[button])
