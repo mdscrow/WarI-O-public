@@ -6,4 +6,4 @@ q3 = "You will be given the distance and bearing of an enemy to dodge, you will 
 
 print(llm.invoke(q1))
 print(llm.invoke(q2))
-print(llm.inboke(q3))
+print(llm.invoke(q3))
