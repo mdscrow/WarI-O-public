@@ -1,6 +1,7 @@
 # WarI-O
 My Computer science NEA
 Applying machine learning to play Wario Land 3
+I also experiment with other methods of machine learning.
 
 ## Requirements
 
@@ -47,3 +48,10 @@ Applying machine learning to play Wario Land 3
 
 ### Langchain
  - run 'ollama run llama2' before running the files
+
+
+## 1/11/2024
+
+This was an assessed project for my A-Levels, it had deadlines and such so I didn't get to make this perfect. Expect crashes although I did my best to remove them. Its also kind of bloated because I attempted multiple approaches within the same project. It was also my first real experience with anything machine learning related. And on top of all of that it's written in Python! 
+
+I hope to one day come back and write a more complete version of the NEAT application for Warioland, but its November and I still need a break from staring at Wario 
